@@ -82,6 +82,7 @@ type Msgs = {
     suggestion: string; complaint: string; kind: string; partners: string; partnersLead: string; partnersBody: string[];
     about: string; aboutBody: string[]; name: string; email: string; message: string; send: string; sent: string;
     error: string; inbox: string; becomePartner: string;
+    partnerList: { name: string; about: string; url: string; cta: string }[];
     how: string; howSteps: { title: string; body: string }[]; faq: string; faqItems: { q: string; a: string }[];
     privacy: string; privacyBody: string[]; joinLawyer: string; joinLawyerBody: string[]; joinLawyerCta: string;
     joinProvider: string; joinProviderBody: string[];
@@ -226,6 +227,7 @@ const bn: Msgs = {
     aboutBody: ["প্রবাসী আমানত সৌদিতে থাকা ও সৌদি থেকে দেশে ফেরা বাংলাদেশি ভাই-বোনদের জন্য।", "সৌদিতে আপনার যেকোনো কাজে আমরা সাহায্য করি: মামলা ও আদালত, বেতন ও খিদমার টাকা, ব্যাংকের টাকা, বিনিয়োগ, জমি ও বাড়ি, ওকালা, কাগজ অনুবাদ, হজ ও উমরাহ ভিসা।", "কাজটি করেন লাইসেন্সপ্রাপ্ত উকিল, আইন পরামর্শক ও অভিজ্ঞ লোকেরা। আপনি যেখানেই থাকুন, সব খবর বাংলায় দেখবেন।", "আমানত মানে বিশ্বাস। আপনার কাজ, টাকা আর কাগজ আমাদের কাছে আমানত।"],
     name: "নাম", email: "ইমেইল", message: "বার্তা", send: "পাঠান", sent: "ধন্যবাদ, আপনার বার্তা পৌঁছেছে।", error: "নাম, সঠিক ইমেইল ও বার্তা লিখুন।",
     inbox: "বার্তা, পরামর্শ ও অভিযোগ", becomePartner: "অংশীদার হতে চাইলে যোগাযোগ করুন",
+    partnerList: [{ name: "Rayyal Basham (রিয়াল বাশাম)", about: "সৌদি আরবে বাংলাদেশি কর্মীদের জন্য তথ্য ও সেবা, বাংলায়।", url: "https://www.facebook.com/riyalbsham", cta: "ফেসবুক পেজ দেখুন" }],
     how: "কীভাবে কাজ করে",
     howSteps: [
       { title: "বিষয় বেছে নিন", body: "যে কাজে সাহায্য চান সেটি বেছে নিন। তারপর তিনটি ঘর পূরণ করুন: কী হয়েছে, কী চান, আর কাগজপত্র।" },
@@ -391,6 +393,7 @@ const ar: Msgs = {
     aboutBody: ["أمانة المغترب منصة للعمالة البنغالية الوافدة في السعودية والعائدة منها.", "نساعدك في معاملاتك في السعودية كلها: القضايا والمحاكم، والرواتب ومكافأة نهاية الخدمة، والأرصدة البنكية، والاستثمار، والعقارات والمنازل، والوكالات، وترجمة المستندات، وتأشيرات الحج والعمرة.", "يتولى العمل محامون مرخّصون ومستشارون قانونيون وأصحاب خبرة، وأنت تتابع كل شيء بلغتك أينما كنت.", "والأمانة هي أساسنا: قضيتك وأموالك وأوراقك أمانة عندنا."],
     name: "الاسم", email: "البريد الإلكتروني", message: "الرسالة", send: "إرسال", sent: "شكراً، وصلتنا رسالتك.", error: "اكتب الاسم وبريداً صحيحاً والرسالة.",
     inbox: "الرسائل والمقترحات والشكاوى", becomePartner: "للانضمام كشريك تواصل معنا",
+    partnerList: [{ name: "Rayyal Basham (ريال بشام)", about: "معلومات وخدمات للعمالة البنغالية في السعودية، بلغتهم.", url: "https://www.facebook.com/riyalbsham", cta: "صفحتهم على فيسبوك" }],
     how: "كيف تعمل المنصة",
     howSteps: [
       { title: "اختر ما تحتاجه", body: "اختر نوع المعاملة، ثم عبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات." },
@@ -556,6 +559,7 @@ const en: Msgs = {
     aboutBody: ["Probashi Amanot serves Bangladeshi workers in Saudi Arabia and those who have returned home.", "We help with your affairs in Saudi Arabia: cases and courts, salary and end-of-service benefit, bank balances, investment, property and homes, powers of attorney, document translation, and Hajj and Umrah visas.", "Licensed lawyers, legal consultants and experienced specialists do the work, and you follow everything in your language wherever you are.", "Amanot means trust: your case, your money and your papers are held in trust with us."],
     name: "Name", email: "Email", message: "Message", send: "Send", sent: "Thank you, we received your message.", error: "Enter your name, a valid email and a message.",
     inbox: "Messages, suggestions & complaints", becomePartner: "To become a partner, contact us",
+    partnerList: [{ name: "Rayyal Basham", about: "Information and services for Bangladeshi workers in Saudi Arabia, in Bengali.", url: "https://www.facebook.com/riyalbsham", cta: "Their Facebook page" }],
     how: "How it works",
     howSteps: [
       { title: "Pick what you need", body: "Choose the type of request, then fill in the three boxes: the facts, your requests and the documents." },
