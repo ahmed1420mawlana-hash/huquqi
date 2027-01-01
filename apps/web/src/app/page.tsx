@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getT } from "@/lib/locale";
 import { currentUser } from "@/lib/session";
-import { Marks } from "@/components/Marks";
 import { Reviews } from "@/components/Reviews";
 import { Gallery } from "@/components/Gallery";
 import { CaseStarter } from "@/components/CaseStarter";
@@ -19,7 +18,6 @@ export default async function Home() {
         <HeroPhotos />
         <div className="wrap hero-grid">
           <div className="stack hero-text">
-            <Marks labels={t.marks} />
             <div className="eyebrow">{t.home.eyebrow}</div>
             <h1>{t.home.title}</h1>
             <p className="lead">{t.home.lead}</p>

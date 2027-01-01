@@ -24,18 +24,17 @@ export function BrandMenu({ locale }: { locale: Locale }) {
   const groups: { href: string; label: string }[][] = [
     [
       { href: "/", label: t.nav.home },
-      { href: "/contact", label: t.info.contact },
-      { href: "/feedback", label: t.info.feedback },
-      { href: "/partners", label: t.info.partners },
       { href: "/about", label: t.info.about },
+      { href: "/how", label: t.info.how },
+      { href: "/partners", label: t.info.partners },
     ],
     [
-      { href: "/how", label: t.info.how },
       { href: "/faq", label: t.info.faq },
-      { href: "/join", label: t.info.joinLawyer },
-      { href: "/join/provider", label: t.info.joinProvider },
+      { href: "/contact", label: t.info.contact },
+      { href: "/feedback", label: t.info.feedback },
       { href: "/privacy", label: t.info.privacy },
     ],
+    [{ href: "/join", label: t.info.join }],
   ];
   return (
     <div className="brand-menu" ref={ref}>
@@ -47,7 +46,8 @@ export function BrandMenu({ locale }: { locale: Locale }) {
       {open && (
         <nav id="site-menu" className="site-menu" aria-label={t.info.menu}>
           {groups.map((g, i) => (
-            <ul key={i}>
+            <ul key={i} aria-label={t.info.menuGroups[i]}>
+              <li className="menu-head" aria-hidden="true">{t.info.menuGroups[i]}</li>
               {g.map((l) => (
                 <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link></li>
               ))}

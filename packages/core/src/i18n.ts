@@ -30,7 +30,7 @@ export function formatDate(d: Date, l: Locale): string {
 type Msgs = {
   brand: string;
   nav: { home: string; myCases: string; newCase: string; lawyer: string; admin: string; login: string; logout: string };
-  home: { eyebrow: string; title: string; lead: string; cta: string; checkTitle: string; checkLead: string; pick: string; pickLead: string };
+  home: { eyebrow: string; title: string; lead: string; cta: string; groups: Record<"cases" | "money" | "services", string>; checkTitle: string; checkLead: string; pick: string; pickLead: string };
   check: {
     issues: string; exitDate: string; bank: string; stopped: string; empty: string;
     labourTitle: string; daysLeft: (n: string) => string; labourBody: (date: string) => string;
@@ -85,6 +85,7 @@ type Msgs = {
     how: string; howSteps: { title: string; body: string }[]; faq: string; faqItems: { q: string; a: string }[];
     privacy: string; privacyBody: string[]; joinLawyer: string; joinLawyerBody: string[]; joinLawyerCta: string;
     joinProvider: string; joinProviderBody: string[];
+    join: string; joinLead: string; menuGroups: [string, string, string];
   };
   inbox: {
     title: string; open: string; search: string; allTypes: string; allStatus: string; anyLawyer: string;
@@ -112,7 +113,8 @@ const bn: Msgs = {
   home: {
     eyebrow: "সৌদিতে থাকা ও সৌদি থেকে ফেরা প্রবাসীদের জন্য",
     title: "সৌদিতে আপনার মামলা ও টাকা, যেখানেই থাকুন দেখুন",
-    lead: "সাধারণ, আদালতের ও ব্যবসায়িক মামলা, বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি, জমি ও বাড়ির মালিকানা, ওকালা তৈরি, কাগজপত্র অনুবাদ ও সত্যায়ন, হজ ও উমরাহ ভিসা, বেতন ও খিদমার শ্রম মামলা, আর ব্যাংকের টাকা। লাইসেন্সপ্রাপ্ত উকিল, আইন পরামর্শক ও অভিজ্ঞ বিশেষজ্ঞরা আপনার হয়ে কাজ করবেন, আর আপনি বাংলায় প্রতিটি ধাপ দেখবেন।",
+    lead: "মামলা ও আদালত, টাকা ও সম্পত্তি, কাগজপত্র ও সেবা। লাইসেন্সপ্রাপ্ত উকিল, আইন পরামর্শক ও অভিজ্ঞ লোকেরা আপনার হয়ে কাজ করবেন, আর আপনি বাংলায় প্রতিটি ধাপ দেখবেন।",
+    groups: { cases: "মামলা ও আদালত", money: "টাকা ও সম্পত্তি", services: "কাগজপত্র ও সেবা" },
     cta: "মামলা শুরু করুন",
     checkTitle: "বিনামূল্যে আপনার অবস্থা যাচাই করুন",
     checkLead: "৩টি প্রশ্নের উত্তর দিন। আমরা জানাব কোন অধিকার এখনো আদায় করা যায় এবং কত সময় বাকি।", pick: "কোন বিষয়ে সাহায্য চান?", pickLead: "একটি বিষয় বেছে নিন, তারপর তিনটি ঘর পূরণ করুন: ঘটনা, দাবি ও কাগজপত্র।" },
@@ -221,22 +223,24 @@ const bn: Msgs = {
     partners: "আমাদের অংশীদার", partnersLead: "যাঁদের সঙ্গে আমরা কাজ করি।",
     partnersBody: ["সৌদি আরবের লাইসেন্সপ্রাপ্ত আইনজীবী ও ল ফার্ম, যাঁরা ওকালার মাধ্যমে মামলা চালান।", "প্রত্যয়িত অনুবাদ অফিস, আদালত ও দপ্তরের কাগজপত্রের জন্য।", "বাংলাদেশে প্রবাসী ও ফেরত আসা কর্মীদের সেবা দেওয়া প্রতিষ্ঠান।"],
     about: "আমাদের সম্পর্কে",
-    aboutBody: ["প্রবাসী আমানত সৌদিতে থাকা ও সৌদি থেকে ফেরা বাংলাদেশি প্রবাসীদের সৌদি আরবে তাদের মামলা ও অধিকার আদায়ে সাহায্য করে: সাধারণ, আদালতের ও ব্যবসায়িক মামলা, বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি, ওকালা তৈরি, কাগজপত্র অনুবাদ ও সত্যায়ন, হজ ও উমরাহ ভিসা, বেতন ও খিদমার শ্রম মামলা, আর ব্যাংকের টাকা।", "সৌদি আরবের লাইসেন্সপ্রাপ্ত উকিল আপনার হয়ে কাজ করেন, আর আপনি যেখানেই থাকুন নিজের ভাষায় সব দেখতে পান।"],
+    aboutBody: ["প্রবাসী আমানত সৌদিতে থাকা ও সৌদি থেকে দেশে ফেরা বাংলাদেশি ভাই-বোনদের জন্য।", "সৌদিতে আপনার যেকোনো কাজে আমরা সাহায্য করি: মামলা ও আদালত, বেতন ও খিদমার টাকা, ব্যাংকের টাকা, বিনিয়োগ, জমি ও বাড়ি, ওকালা, কাগজ অনুবাদ, হজ ও উমরাহ ভিসা।", "কাজটি করেন লাইসেন্সপ্রাপ্ত উকিল, আইন পরামর্শক ও অভিজ্ঞ লোকেরা। আপনি যেখানেই থাকুন, সব খবর বাংলায় দেখবেন।", "আমানত মানে বিশ্বাস। আপনার কাজ, টাকা আর কাগজ আমাদের কাছে আমানত।"],
     name: "নাম", email: "ইমেইল", message: "বার্তা", send: "পাঠান", sent: "ধন্যবাদ, আপনার বার্তা পৌঁছেছে।", error: "নাম, সঠিক ইমেইল ও বার্তা লিখুন।",
     inbox: "বার্তা, পরামর্শ ও অভিযোগ", becomePartner: "অংশীদার হতে চাইলে যোগাযোগ করুন",
     how: "কীভাবে কাজ করে",
     howSteps: [
-      { title: "বিষয় বেছে নিন", body: "মামলার ধরন বেছে নিয়ে তিনটি ঘর পূরণ করুন: ঘটনা, দাবি ও কাগজপত্র।" },
-      { title: "উকিল দেখবেন", body: "সৌদি আরবের একজন লাইসেন্সপ্রাপ্ত উকিল মামলাটি পর্যালোচনা করে নেবেন।" },
-      { title: "ওকালা (পাওয়ার অব অ্যাটর্নি)", body: "প্রয়োজনে উকিল আপনার পক্ষে কাজ করার জন্য ওকালা প্রস্তুত করবেন।" },
-      { title: "অগ্রগতি দেখুন", body: "উকিলের প্রতিটি আপডেট আপনি নিজের ভাষায় দেখবেন এবং বার্তা পাঠাতে পারবেন।" },
+      { title: "বিষয় বেছে নিন", body: "যে কাজে সাহায্য চান সেটি বেছে নিন। তারপর তিনটি ঘর পূরণ করুন: কী হয়েছে, কী চান, আর কাগজপত্র।" },
+      { title: "আমরা দেখব", body: "৩ দিনের মধ্যে, বেশি হলে ১০ দিনের মধ্যে, আমরা আপনার আবেদন দেখে উত্তর দেব।" },
+      { title: "সঠিক লোক কাজ করবেন", body: "বিষয় অনুযায়ী উকিল, অনুবাদক বা অভিজ্ঞ লোক আপনার কাজটি নেবেন। দরকার হলে ওকালা তৈরি হবে।" },
+      { title: "সব খবর বাংলায়", body: "প্রতিটি আপডেট আপনি বাংলায় দেখবেন। প্রশ্ন থাকলে সাইটে বা হোয়াটসঅ্যাপে লিখুন।" },
     ],
     faq: "সাধারণ প্রশ্ন",
     faqItems: [
-      { q: "সৌদি ছেড়ে আসার পরও কি অধিকার আদায় সম্ভব?", a: "হ্যাঁ। একজন সৌদি উকিল ওকালার মাধ্যমে আপনার হয়ে কাজ করতে পারেন। আপনাকে সৌদিতে যেতে হবে না।" },
-      { q: "ব্যাংকের টাকা কি হারিয়ে যায়?", a: "না। ইকামার মেয়াদ শেষ হলে অ্যাকাউন্ট ফ্রিজ হয়, কিন্তু টাকা আপনারই থাকে।" },
-      { q: "শ্রম মামলার কি সময়সীমা আছে?", a: "হ্যাঁ, চাকরি শেষ হওয়ার ১২ মাসের মধ্যে মামলা করতে হয়। তাই দেরি করবেন না।" },
-      { q: "আমার কাগজপত্র কি নিরাপদ?", a: "কাগজপত্র গোপনে রাখা হয়। শুধু আপনি, আপনার উকিল ও অ্যাডমিন দেখতে পারেন।" },
+      { q: "আমি দেশে চলে এসেছি। তবুও কি কাজ হবে?", a: "হ্যাঁ। ওকালা দিলে সৌদিতে উকিল বা প্রতিনিধি আপনার হয়ে কাজ করবেন। আপনাকে সৌদিতে যেতে হবে না।" },
+      { q: "কোন কোন কাজে সাহায্য পাব?", a: "মামলা ও আদালত, বেতন ও খিদমা, ব্যাংকের টাকা, বিনিয়োগ, জমি ও বাড়ি, ওকালা, কাগজ অনুবাদ, আর হজ ও উমরাহ ভিসা।" },
+      { q: "কত দিনে উত্তর পাব?", a: "সাধারণত ৩ দিনের মধ্যে। বেশি হলে ১০ দিন।" },
+      { q: "ব্যাংকের টাকা কি হারিয়ে যায়?", a: "না। ইকামার মেয়াদ শেষ হলে অ্যাকাউন্ট বন্ধ থাকে, কিন্তু টাকা আপনারই থাকে।" },
+      { q: "শ্রম মামলার কি সময়সীমা আছে?", a: "হ্যাঁ। চাকরি শেষ হওয়ার ১২ মাসের মধ্যে মামলা করতে হয়। দেরি করবেন না।" },
+      { q: "আমার কাগজপত্র কি নিরাপদ?", a: "হ্যাঁ। শুধু আপনি, আপনার কাজের দায়িত্বে থাকা লোক আর অ্যাডমিন দেখতে পারেন।" },
     ],
     privacy: "গোপনীয়তা",
     privacyBody: ["আমরা শুধু মামলার জন্য প্রয়োজনীয় তথ্য সংগ্রহ করি: আপনার ইমেইল, নাম, মামলার বিবরণ ও কাগজপত্র।", "আপনার মামলা ও কাগজপত্র শুধু আপনি, নিযুক্ত উকিল ও অ্যাডমিন দেখতে পারেন। আমরা কারো কাছে তথ্য বিক্রি করি না।", "ভিজিটর গণনার জন্য আমরা একটি বেনামি কুকি ব্যবহার করি, যাতে আপনার পরিচয় থাকে না।", "আপনার তথ্য মুছে ফেলতে চাইলে ‘যোগাযোগ করুন’ থেকে আমাদের লিখুন।"],
@@ -245,6 +249,7 @@ const bn: Msgs = {
     joinLawyerCta: "আবেদন করতে যোগাযোগ করুন",
     joinProvider: "সেবাদাতা হিসেবে যোগ দিন",
     joinProviderBody: ["আপনি যদি আইন পরামর্শক, অনুমোদিত অনুবাদক, মুআক্কিব বা কোনো বিষয়ে অভিজ্ঞ হন, বিদেশি কর্মীদের সেবায় আমাদের সঙ্গে যোগ দিন।", "আবেদন যাচাইয়ের পর আমরা আপনার সঙ্গে যোগাযোগ করব।"],
+    join: "আমাদের সঙ্গে যোগ দিন", joinLead: "আপনি কীভাবে যোগ দিতে চান, বেছে নিন।", menuGroups: ["আমাদের সম্পর্কে", "সাহায্য", "যোগ দিন"],
   },
   inbox: {
     replied: "উত্তর দেওয়া হয়েছে", notReplied: "উত্তর বাকি", markReplied: "উত্তর দেওয়া হয়েছে চিহ্ন দিন", unmarkReplied: "চিহ্ন সরান", anyReplied: "উত্তর: সব", overdue: "১০ দিন পার", days: (n) => `${n} দিন`,
@@ -273,7 +278,8 @@ const ar: Msgs = {
   home: {
     eyebrow: "للعمالة الوافدة في السعودية والعائدة منها",
     title: "قضاياك وأموالك في السعودية، تتابعها أينما كنت",
-    lead: "القضايا العامة والقضايا القائمة في المحاكم والقضايا التجارية، والاستثمار والإقامة المميزة، وتملك العقارات والمنازل، وإصدار الوكالات، وترجمة المستندات ومصادقتها، وتأشيرات الحج والعمرة، والقضايا العمالية من رواتب ومكافأة نهاية خدمة، والرصيد البنكي. مع محامين مرخّصين ومستشارين قانونيين وأصحاب خبرة يعملون نيابةً عنك، وأنت تتابع كل خطوة بلغتك.",
+    lead: "القضايا والمحاكم، والأموال والممتلكات، والمعاملات والخدمات. محامون مرخّصون ومستشارون قانونيون وأصحاب خبرة يعملون نيابةً عنك، وأنت تتابع كل خطوة بلغتك.",
+    groups: { cases: "القضايا والمحاكم", money: "الأموال والممتلكات", services: "المعاملات والخدمات" },
     cta: "ابدأ قضيتك",
     checkTitle: "افحص حالتك مجاناً",
     checkLead: "أجب عن 3 أسئلة، ونخبرك بما يمكن استرداده وكم بقي من الوقت.", pick: "بماذا نساعدك؟", pickLead: "اختر نوع القضية، ثم عبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات." },
@@ -382,22 +388,24 @@ const ar: Msgs = {
     partners: "شركاؤنا", partnersLead: "الجهات التي نعمل معها.",
     partnersBody: ["محامون ومكاتب محاماة سعودية مرخصة، يتابعون القضايا بالوكالة.", "مكاتب ترجمة معتمدة لمستندات المحاكم والجهات الرسمية.", "جهات في بنغلاديش تخدم العمالة المغتربة والعائدة."],
     about: "التعريف بنا",
-    aboutBody: ["أمانة المغترب منصة تساعد العمالة البنغلاديشية الوافدة في السعودية والعائدة منها في قضاياها وحقوقها هناك: القضايا العامة والقائمة في المحاكم والتجارية، والاستثمار والإقامة المميزة، وإصدار الوكالات، وترجمة المستندات ومصادقتها، وتأشيرات الحج والعمرة، والقضايا العمالية من رواتب ومكافأة نهاية خدمة، والأرصدة البنكية.", "يعمل محامٍ سعودي مرخّص نيابةً عن العميل، والعميل يتابع كل شيء أينما كان وبلغته."],
+    aboutBody: ["أمانة المغترب منصة للعمالة البنغالية الوافدة في السعودية والعائدة منها.", "نساعدك في معاملاتك في السعودية كلها: القضايا والمحاكم، والرواتب ومكافأة نهاية الخدمة، والأرصدة البنكية، والاستثمار، والعقارات والمنازل، والوكالات، وترجمة المستندات، وتأشيرات الحج والعمرة.", "يتولى العمل محامون مرخّصون ومستشارون قانونيون وأصحاب خبرة، وأنت تتابع كل شيء بلغتك أينما كنت.", "والأمانة هي أساسنا: قضيتك وأموالك وأوراقك أمانة عندنا."],
     name: "الاسم", email: "البريد الإلكتروني", message: "الرسالة", send: "إرسال", sent: "شكراً، وصلتنا رسالتك.", error: "اكتب الاسم وبريداً صحيحاً والرسالة.",
     inbox: "الرسائل والمقترحات والشكاوى", becomePartner: "للانضمام كشريك تواصل معنا",
     how: "كيف تعمل المنصة",
     howSteps: [
-      { title: "اختر نوع القضية", body: "اختر الخيار المناسب وعبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات." },
-      { title: "مراجعة المحامي", body: "يراجع القضية محامٍ سعودي مرخّص ويستلمها." },
-      { title: "الوكالة", body: "عند الحاجة يجهّز المحامي وكالة ليعمل نيابةً عنك." },
-      { title: "تابع قضيتك", body: "تصلك تحديثات المحامي بلغتك، وتقدر تراسله من المنصة." },
+      { title: "اختر ما تحتاجه", body: "اختر نوع المعاملة، ثم عبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات." },
+      { title: "نراجع طلبك", body: "نرد عليك خلال 3 أيام، وفي الحد الأقصى 10 أيام." },
+      { title: "يتولاه المختص", body: "حسب نوع الطلب يتولاه محامٍ أو مترجم أو صاحب خبرة، وتُجهَّز الوكالة عند الحاجة." },
+      { title: "تابع بلغتك", body: "تصلك كل التحديثات بلغتك، وتقدر تراسلنا من المنصة أو عبر واتساب." },
     ],
     faq: "الأسئلة الشائعة",
     faqItems: [
-      { q: "هل أقدر أطالب بحقوقي بعد ما غادرت السعودية؟", a: "نعم. يقدر محامٍ سعودي يتابع عنك بالوكالة، وما تحتاج ترجع للسعودية." },
+      { q: "رجعت لبلدي، هل يمكن متابعة معاملتي؟", a: "نعم. بالوكالة يتابع عنك محامٍ أو مختص في السعودية، ولا تحتاج للرجوع." },
+      { q: "ما الخدمات التي تقدمها المنصة؟", a: "القضايا والمحاكم، والرواتب ونهاية الخدمة، والأرصدة البنكية، والاستثمار، والعقارات، والوكالات، والترجمة، وتأشيرات الحج والعمرة." },
+      { q: "متى يصلني الرد؟", a: "عادةً خلال 3 أيام، وفي الحد الأقصى 10 أيام." },
       { q: "هل تضيع فلوسي في البنك؟", a: "لا. الحساب يُجمَّد بعد انتهاء الإقامة، لكن المال يبقى حقك." },
       { q: "هل للقضية العمالية مهلة؟", a: "نعم، تُرفع خلال 12 شهراً من انتهاء العلاقة العمالية، فلا تتأخر." },
-      { q: "هل مستنداتي في أمان؟", a: "المستندات محفوظة بشكل خاص، ولا يطّلع عليها إلا أنت ومحاميك والإدارة." },
+      { q: "هل مستنداتي في أمان؟", a: "نعم. لا يطّلع عليها إلا أنت والمختص بمعاملتك والإدارة." },
     ],
     privacy: "الخصوصية",
     privacyBody: ["نجمع فقط ما تحتاجه القضية: بريدك، واسمك، وتفاصيل القضية، والمستندات.", "قضيتك ومستنداتك لا يراها إلا أنت والمحامي المكلّف والإدارة، ولا نبيع بياناتك لأي جهة.", "نستخدم معرّفاً مجهولاً في المتصفح لعدّ الزيارات فقط، ولا يحمل أي معلومة عنك.", "لحذف بياناتك، راسلنا من صفحة «تواصل معنا»."],
@@ -406,6 +414,7 @@ const ar: Msgs = {
     joinLawyerCta: "تواصل معنا للتقديم",
     joinProvider: "انضم كمقدّم خدمة",
     joinProviderBody: ["إذا كنت مستشاراً قانونياً أو مترجماً معتمداً أو معقّباً أو صاحب خبرة، انضم إلينا لخدمة العمالة الوافدة.", "بعد مراجعة طلبك نتواصل معك."],
+    join: "انضم إلينا", joinLead: "اختر طريقة الانضمام.", menuGroups: ["عن المنصة", "المساعدة", "انضم إلينا"],
   },
   inbox: {
     replied: "تم الرد", notReplied: "لم يُرد بعد", markReplied: "علّم بأنه تم الرد", unmarkReplied: "إلغاء العلامة", anyReplied: "الرد: الكل", overdue: "تجاوز 10 أيام", days: (n) => `${n} يوم`,
@@ -434,7 +443,8 @@ const en: Msgs = {
   home: {
     eyebrow: "For expatriate workers in Saudi Arabia and those who have returned",
     title: "Your cases and money in Saudi Arabia, followed wherever you are",
-    lead: "General, court and commercial cases, investment and Premium Residency, owning property and a home, powers of attorney, document translation and attestation, Hajj and Umrah visas, labour claims for salary and end-of-service benefit, and bank balances. Licensed lawyers, legal advisers and experienced specialists act for you, and you follow every step in your language.",
+    lead: "Cases and courts, money and property, paperwork and services. Licensed lawyers, legal consultants and experienced specialists act for you, and you follow every step in your language.",
+    groups: { cases: "Cases and courts", money: "Money and property", services: "Paperwork and services" },
     cta: "Start your case",
     checkTitle: "Check your situation for free",
     checkLead: "Answer 3 questions. We tell you what you can still recover and how much time is left.", pick: "What do you need help with?", pickLead: "Pick a type of case, then fill in the three boxes: the facts, your requests and the documents." },
@@ -543,22 +553,24 @@ const en: Msgs = {
     partners: "Our partners", partnersLead: "Who we work with.",
     partnersBody: ["Licensed Saudi lawyers and law firms, who act under power of attorney.", "Certified translation offices, for court and government documents.", "Organisations in Bangladesh that serve migrant and returning workers."],
     about: "About us",
-    aboutBody: ["Probashi Amanot helps Bangladeshi workers in Saudi Arabia and those who have returned with their cases and rights there: general, court and commercial cases, investment and Premium Residency, powers of attorney, document translation and attestation, Hajj and Umrah visas, labour claims for salary and end-of-service benefit, and bank balances.", "A licensed Saudi lawyer acts on the client's behalf, and the client follows everything wherever they are, in their own language."],
+    aboutBody: ["Probashi Amanot serves Bangladeshi workers in Saudi Arabia and those who have returned home.", "We help with your affairs in Saudi Arabia: cases and courts, salary and end-of-service benefit, bank balances, investment, property and homes, powers of attorney, document translation, and Hajj and Umrah visas.", "Licensed lawyers, legal consultants and experienced specialists do the work, and you follow everything in your language wherever you are.", "Amanot means trust: your case, your money and your papers are held in trust with us."],
     name: "Name", email: "Email", message: "Message", send: "Send", sent: "Thank you, we received your message.", error: "Enter your name, a valid email and a message.",
     inbox: "Messages, suggestions & complaints", becomePartner: "To become a partner, contact us",
     how: "How it works",
     howSteps: [
-      { title: "Pick your case", body: "Choose the type of case and fill in the three boxes: the facts, your requests and the documents." },
-      { title: "A lawyer reviews it", body: "A licensed Saudi lawyer reviews the case and takes it on." },
-      { title: "Power of attorney", body: "When needed, the lawyer prepares a power of attorney to act for you." },
-      { title: "Follow your case", body: "You see every update from the lawyer in your language, and can message them." },
+      { title: "Pick what you need", body: "Choose the type of request, then fill in the three boxes: the facts, your requests and the documents." },
+      { title: "We review it", body: "We reply within 3 days, and within 10 days at most." },
+      { title: "The right person takes it", body: "Depending on the request, a lawyer, translator or specialist takes it on, with a power of attorney when needed." },
+      { title: "Follow in your language", body: "You see every update in your language, and can message us on the site or on WhatsApp." },
     ],
     faq: "Questions",
     faqItems: [
-      { q: "Can I still claim after leaving Saudi Arabia?", a: "Yes. A Saudi lawyer can act for you under a power of attorney. You do not need to travel back." },
+      { q: "I have gone home. Can my matter still be handled?", a: "Yes. With a power of attorney, a lawyer or specialist in Saudi Arabia acts for you. You do not need to travel back." },
+      { q: "What can you help with?", a: "Cases and courts, salary and end-of-service benefit, bank balances, investment, property, powers of attorney, translation, and Hajj and Umrah visas." },
+      { q: "When will I get a reply?", a: "Usually within 3 days, and within 10 days at most." },
       { q: "Is the money in my bank account lost?", a: "No. The account is frozen after the iqama expires, but the money is still yours." },
       { q: "Is there a deadline for labour claims?", a: "Yes, a claim must be filed within 12 months of the end of employment, so do not wait." },
-      { q: "Are my documents safe?", a: "Documents are stored privately. Only you, your lawyer and the admins can see them." },
+      { q: "Are my documents safe?", a: "Yes. Only you, the person handling your request and the admins can see them." },
     ],
     privacy: "Privacy",
     privacyBody: ["We only collect what your case needs: your email, name, case details and documents.", "Only you, the assigned lawyer and the admins can see your case and documents. We never sell your data.", "We use an anonymous browser cookie only to count visits; it holds nothing about you.", "To have your data deleted, write to us from \"Contact us\"."],
@@ -567,6 +579,7 @@ const en: Msgs = {
     joinLawyerCta: "Contact us to apply",
     joinProvider: "Join as a service provider",
     joinProviderBody: ["If you are a legal consultant, certified translator, paperwork agent or experienced specialist, join us in serving migrant workers.", "We will contact you after reviewing your application."],
+    join: "Join us", joinLead: "Choose how you want to join.", menuGroups: ["About us", "Help", "Join us"],
   },
   inbox: {
     replied: "Replied", notReplied: "Not replied yet", markReplied: "Mark as replied", unmarkReplied: "Remove mark", anyReplied: "Reply: all", overdue: "Over 10 days", days: (n) => `${n} days`,

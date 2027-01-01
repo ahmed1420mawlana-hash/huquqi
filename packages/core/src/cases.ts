@@ -75,3 +75,11 @@ export function nextStages(current: Stage): Stage[] {
   out.push("closed");
   return out;
 }
+
+/** The home page shows the offered types in three groups, most general first. */
+export const CASE_GROUPS = [
+  { key: "cases", types: ["general", "court", "commercial", "labour"] },
+  { key: "money", types: ["invest", "realestate", "bank"] },
+  { key: "services", types: ["poa", "translation", "hajj"] },
+] as const;
+export type CaseGroup = (typeof CASE_GROUPS)[number]["key"];
