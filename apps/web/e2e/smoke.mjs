@@ -69,7 +69,7 @@ try {
   ok(!(await w.locator("#case-labour details.more .res").first().isVisible()), "and folded away");
   await w.click('.starter-head[data-type="hajj"]');
   ok(await seen(w, "#case-hajj .res >> text=নুসুক"), "Hajj and Umrah option explains itself");
-  // The "Huquqi" name opens the site menu; the contact and feedback forms reach the admin.
+  // The platform name opens the site menu; the contact and feedback forms reach the admin.
   await w.click("button.brand");
   ok(await w.locator("#site-menu a").count() === 10, "brand menu lists contact, feedback, partners, about and more");
   await w.click('#site-menu a[href="/feedback"]');

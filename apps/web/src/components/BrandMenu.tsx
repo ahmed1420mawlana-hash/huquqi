@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { messages, type Locale } from "@huquqi/core";
 
-/** Clicking the "Huquqi" name opens a panel with the site's information pages. */
+/** Clicking the platform name opens a panel with the site's information pages. */
 export function BrandMenu({ locale }: { locale: Locale }) {
   const t = messages[locale];
   const [open, setOpen] = useState(false);
@@ -40,7 +40,7 @@ export function BrandMenu({ locale }: { locale: Locale }) {
   return (
     <div className="brand-menu" ref={ref}>
       <button type="button" className="brand" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
-        <span className="mark" aria-hidden="true">ح</span>
+        <span className="mark" aria-hidden="true" lang="ar" style={{ fontFamily: "var(--f-ar)" }}>أ</span>
         <span>{t.brand}</span>
         <span className="caret" aria-hidden="true">▾</span>
       </button>

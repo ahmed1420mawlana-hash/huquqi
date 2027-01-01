@@ -107,7 +107,7 @@ type Msgs = {
 };
 
 const bn: Msgs = {
-  brand: "হুকুকি",
+  brand: "প্রবাসী আমানত",
   nav: { home: "হোম", myCases: "আমার মামলা", newCase: "নতুন মামলা", lawyer: "উকিল প্যানেল", admin: "অ্যাডমিন", login: "লগইন", logout: "লগআউট" },
   home: {
     eyebrow: "সৌদিতে থাকা ও সৌদি থেকে ফেরা প্রবাসীদের জন্য",
@@ -159,13 +159,13 @@ const bn: Msgs = {
     title: "ইমেইল দিয়ে লগইন", email: "ইমেইল", emailHint: "আমরা আপনার ইমেইলে একটি ৬ সংখ্যার কোড পাঠাব।", send: "কোড পাঠান",
     code: "৬ সংখ্যার কোড", verify: "লগইন", name: "আপনার নাম", badEmail: "সঠিক ইমেইল লিখুন।", badCode: "কোডটি ভুল বা মেয়াদোত্তীর্ণ।",
     rate: "অনেকবার চেষ্টা হয়েছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।", codeSent: "আপনার ইমেইলে কোড পাঠানো হয়েছে:", devCode: (c) => `ডেমো মোড: কোড ${c}`,
-    emailSubject: "হুকুকি লগইন কোড", emailBody: (c) => `আপনার লগইন কোড: ${c}\nকোডটি ১০ মিনিট বৈধ। আপনি না চাইলে এই ইমেইল উপেক্ষা করুন।`,
+    emailSubject: "প্রবাসী আমানত লগইন কোড", emailBody: (c) => `আপনার লগইন কোড: ${c}\nকোডটি ১০ মিনিট বৈধ। আপনি না চাইলে এই ইমেইল উপেক্ষা করুন।`,
     phone: "মোবাইল নম্বর", phoneHint: "শুধু অ্যাডমিনের জন্য।", adminLogin: "অ্যাডমিন লগইন (মোবাইল নম্বর)", emailLogin: "ইমেইল দিয়ে লগইন", badPhone: "এই নম্বর দিয়ে লগইন করা যাবে না।", sendFailed: "এখন কোড পাঠানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
   },
   cases: {
     title: "আমার মামলা", none: "এখনো কোনো মামলা নেই।", open: "নতুন মামলা খুলুন", type: "সমস্যার ধরন", employer: "কোম্পানি বা কফিলের নাম",
     exitDate: "সৌদি ছাড়ার তারিখ", bank: "ব্যাংকের নাম", description: "সংক্ষেপে ঘটনা", descriptionHint: "কী হয়েছে এবং কবে, সংক্ষেপে যেকোনো ভাষায় লিখুন।",
-    submit: "মামলা জমা দিন", whatsTitle: "হোয়াটসঅ্যাপে যোগাযোগ", whatsLead: "দ্রুত যোগাযোগের জন্য আমাদের হোয়াটসঅ্যাপে মেসেজ দিন। মামলা নম্বর সাথে যাবে।", whatsBtn: "হোয়াটসঅ্যাপে মেসেজ দিন", whatsMsg: (ref: string) => `আসসালামু আলাইকুম, আমি হুকুকি-তে মামলা ${ref} জমা দিয়েছি।`, created: "মামলা জমা হয়েছে। ৩ দিনের মধ্যে উত্তর দেওয়া হবে, সর্বোচ্চ ১০ দিনের মধ্যে।", replyWindow: "উত্তর আসবে ৩ দিনের মধ্যে, সর্বোচ্চ ১০ দিনের মধ্যে।", timeline: "অগ্রগতি", updates: "আপডেট",
+    submit: "মামলা জমা দিন", whatsTitle: "হোয়াটসঅ্যাপে যোগাযোগ", whatsLead: "দ্রুত যোগাযোগের জন্য আমাদের হোয়াটসঅ্যাপে মেসেজ দিন। মামলা নম্বর সাথে যাবে।", whatsBtn: "হোয়াটসঅ্যাপে মেসেজ দিন", whatsMsg: (ref: string) => `আসসালামু আলাইকুম, আমি প্রবাসী আমানতে মামলা ${ref} জমা দিয়েছি।`, created: "মামলা জমা হয়েছে। ৩ দিনের মধ্যে উত্তর দেওয়া হবে, সর্বোচ্চ ১০ দিনের মধ্যে।", replyWindow: "উত্তর আসবে ৩ দিনের মধ্যে, সর্বোচ্চ ১০ দিনের মধ্যে।", timeline: "অগ্রগতি", updates: "আপডেট",
     noUpdates: "এখনো কোনো আপডেট নেই।", documents: "কাগজপত্র", upload: "আপলোড", noDocs: "কোনো কাগজ আপলোড হয়নি।", lawyer: "উকিল",
     noLawyer: "উকিল নিয়োগের অপেক্ষায়", deadline: "শ্রম মামলার শেষ তারিখ", channel: "সরকারি মাধ্যম", message: "উকিলকে বার্তা", send: "পাঠান",
     formats: "PDF, ছবি বা Word, ১০০০ পৃষ্ঠা পর্যন্ত (প্রতি ফাইল ৫০০ MB পর্যন্ত), একসাথে কয়েকটি ফাইল দেওয়া যায়।",
@@ -221,7 +221,7 @@ const bn: Msgs = {
     partners: "আমাদের অংশীদার", partnersLead: "যাঁদের সঙ্গে আমরা কাজ করি।",
     partnersBody: ["সৌদি আরবের লাইসেন্সপ্রাপ্ত আইনজীবী ও ল ফার্ম, যাঁরা ওকালার মাধ্যমে মামলা চালান।", "প্রত্যয়িত অনুবাদ অফিস, আদালত ও দপ্তরের কাগজপত্রের জন্য।", "বাংলাদেশে প্রবাসী ও ফেরত আসা কর্মীদের সেবা দেওয়া প্রতিষ্ঠান।"],
     about: "আমাদের সম্পর্কে",
-    aboutBody: ["হুকুকি সৌদিতে থাকা ও সৌদি থেকে ফেরা বাংলাদেশি প্রবাসীদের সৌদি আরবে তাদের মামলা ও অধিকার আদায়ে সাহায্য করে: সাধারণ, আদালতের ও ব্যবসায়িক মামলা, বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি, ওকালা তৈরি, কাগজপত্র অনুবাদ ও সত্যায়ন, হজ ও উমরাহ ভিসা, বেতন ও খিদমার শ্রম মামলা, আর ব্যাংকের টাকা।", "সৌদি আরবের লাইসেন্সপ্রাপ্ত উকিল আপনার হয়ে কাজ করেন, আর আপনি যেখানেই থাকুন নিজের ভাষায় সব দেখতে পান।"],
+    aboutBody: ["প্রবাসী আমানত সৌদিতে থাকা ও সৌদি থেকে ফেরা বাংলাদেশি প্রবাসীদের সৌদি আরবে তাদের মামলা ও অধিকার আদায়ে সাহায্য করে: সাধারণ, আদালতের ও ব্যবসায়িক মামলা, বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি, ওকালা তৈরি, কাগজপত্র অনুবাদ ও সত্যায়ন, হজ ও উমরাহ ভিসা, বেতন ও খিদমার শ্রম মামলা, আর ব্যাংকের টাকা।", "সৌদি আরবের লাইসেন্সপ্রাপ্ত উকিল আপনার হয়ে কাজ করেন, আর আপনি যেখানেই থাকুন নিজের ভাষায় সব দেখতে পান।"],
     name: "নাম", email: "ইমেইল", message: "বার্তা", send: "পাঠান", sent: "ধন্যবাদ, আপনার বার্তা পৌঁছেছে।", error: "নাম, সঠিক ইমেইল ও বার্তা লিখুন।",
     inbox: "বার্তা, পরামর্শ ও অভিযোগ", becomePartner: "অংশীদার হতে চাইলে যোগাযোগ করুন",
     how: "কীভাবে কাজ করে",
@@ -260,7 +260,7 @@ const bn: Msgs = {
   labour: { more: "শ্রম মামলার সময়সীমা ও বিস্তারিত" },
   status: { open: "চলমান", closed: "বন্ধ", close: "মামলা বন্ধ করুন" },
   reviews: {
-    title: "গ্রাহকদের মতামত", lead: "যাঁরা হুকুকির মাধ্যমে মামলা চালিয়েছেন তাঁদের মূল্যায়ন।", empty: "এখনো কোনো মূল্যায়ন নেই।",
+    title: "গ্রাহকদের মতামত", lead: "যাঁরা প্রবাসী আমানতের মাধ্যমে মামলা চালিয়েছেন তাঁদের মূল্যায়ন।", empty: "এখনো কোনো মূল্যায়ন নেই।",
     average: (a, n) => `${a} / ৫ · ${n}টি মূল্যায়ন`, write: "উকিলকে মূল্যায়ন করুন", rating: "রেটিং", comment: "আপনার মতামত (ঐচ্ছিক)",
     submit: "মূল্যায়ন পাঠান", thanks: "ধন্যবাদ! আপনার মূল্যায়ন পর্যালোচনার পর প্রকাশিত হবে।", pending: "পর্যালোচনার অপেক্ষায়",
     approve: "প্রকাশ করুন", hide: "লুকান", stars: (n) => `${n} তারা`, yours: "আপনার মূল্যায়ন",
@@ -268,7 +268,7 @@ const bn: Msgs = {
 };
 
 const ar: Msgs = {
-  brand: "حقوقي",
+  brand: "أمانة المغترب",
   nav: { home: "الرئيسية", myCases: "قضاياي", newCase: "قضية جديدة", lawyer: "لوحة المحامي", admin: "الإدارة", login: "دخول", logout: "خروج" },
   home: {
     eyebrow: "للعمالة الوافدة في السعودية والعائدة منها",
@@ -320,13 +320,13 @@ const ar: Msgs = {
     title: "الدخول بالبريد الإلكتروني", email: "البريد الإلكتروني", emailHint: "نرسل إلى بريدك رمزاً من 6 أرقام.", send: "أرسل الرمز",
     code: "الرمز المكوّن من 6 أرقام", verify: "دخول", name: "اسمك", badEmail: "اكتب بريداً إلكترونياً صحيحاً.", badCode: "الرمز غير صحيح أو منتهي.",
     rate: "محاولات كثيرة. حاول بعد ساعة.", codeSent: "أرسلنا الرمز إلى بريدك:", devCode: (c) => `الوضع التجريبي: الرمز ${c}`,
-    emailSubject: "رمز الدخول إلى حقوقي", emailBody: (c) => `رمز الدخول: ${c}\nالرمز صالح لمدة 10 دقائق. إذا لم تطلبه فتجاهل هذه الرسالة.`,
+    emailSubject: "رمز الدخول إلى أمانة المغترب", emailBody: (c) => `رمز الدخول: ${c}\nالرمز صالح لمدة 10 دقائق. إذا لم تطلبه فتجاهل هذه الرسالة.`,
     phone: "رقم الجوال", phoneHint: "للإدارة فقط.", adminLogin: "دخول الإدارة برقم الجوال", emailLogin: "الدخول بالبريد الإلكتروني", badPhone: "لا يمكن الدخول بهذا الرقم.", sendFailed: "تعذّر إرسال الرمز الآن. حاول بعد قليل.",
   },
   cases: {
     title: "قضاياي", none: "لا توجد قضايا بعد.", open: "افتح قضية جديدة", type: "نوع المشكلة", employer: "اسم الشركة أو الكفيل",
     exitDate: "تاريخ الخروج", bank: "اسم البنك", description: "الوقائع باختصار", descriptionHint: "ماذا حدث ومتى، باختصار وبأي لغة.",
-    submit: "قدّم القضية", whatsTitle: "التواصل عبر واتساب", whatsLead: "للتواصل السريع راسلنا على واتساب، وسيُرسل رقم القضية مع رسالتك.", whatsBtn: "راسلنا على واتساب", whatsMsg: (ref: string) => `السلام عليكم، قدّمت طلبي في منصة حقوقي برقم ${ref}.`, created: "تم تقديم طلبك. سيكون الرد خلال 3 أيام، وفي الحد الأقصى 10 أيام.", replyWindow: "سيكون الرد خلال 3 أيام، وفي الحد الأقصى 10 أيام.", timeline: "المراحل", updates: "التحديثات",
+    submit: "قدّم القضية", whatsTitle: "التواصل عبر واتساب", whatsLead: "للتواصل السريع راسلنا على واتساب، وسيُرسل رقم القضية مع رسالتك.", whatsBtn: "راسلنا على واتساب", whatsMsg: (ref: string) => `السلام عليكم، قدّمت طلبي في منصة أمانة المغترب برقم ${ref}.`, created: "تم تقديم طلبك. سيكون الرد خلال 3 أيام، وفي الحد الأقصى 10 أيام.", replyWindow: "سيكون الرد خلال 3 أيام، وفي الحد الأقصى 10 أيام.", timeline: "المراحل", updates: "التحديثات",
     noUpdates: "لا توجد تحديثات بعد.", documents: "المستندات", upload: "رفع", noDocs: "لم تُرفع مستندات.", lawyer: "المحامي",
     noLawyer: "بانتظار تعيين محامٍ", deadline: "آخر موعد للقضية العمالية", channel: "القناة الرسمية", message: "رسالة للمحامي", send: "إرسال",
     formats: "PDF أو صور أو Word حتى 1000 صفحة (حتى 500 ميجابايت للملف)، ويمكن رفع عدة ملفات معاً.",
@@ -382,7 +382,7 @@ const ar: Msgs = {
     partners: "شركاؤنا", partnersLead: "الجهات التي نعمل معها.",
     partnersBody: ["محامون ومكاتب محاماة سعودية مرخصة، يتابعون القضايا بالوكالة.", "مكاتب ترجمة معتمدة لمستندات المحاكم والجهات الرسمية.", "جهات في بنغلاديش تخدم العمالة المغتربة والعائدة."],
     about: "التعريف بنا",
-    aboutBody: ["حقوقي منصة تساعد العمالة البنغلاديشية الوافدة في السعودية والعائدة منها في قضاياها وحقوقها هناك: القضايا العامة والقائمة في المحاكم والتجارية، والاستثمار والإقامة المميزة، وإصدار الوكالات، وترجمة المستندات ومصادقتها، وتأشيرات الحج والعمرة، والقضايا العمالية من رواتب ومكافأة نهاية خدمة، والأرصدة البنكية.", "يعمل محامٍ سعودي مرخّص نيابةً عن العميل، والعميل يتابع كل شيء أينما كان وبلغته."],
+    aboutBody: ["أمانة المغترب منصة تساعد العمالة البنغلاديشية الوافدة في السعودية والعائدة منها في قضاياها وحقوقها هناك: القضايا العامة والقائمة في المحاكم والتجارية، والاستثمار والإقامة المميزة، وإصدار الوكالات، وترجمة المستندات ومصادقتها، وتأشيرات الحج والعمرة، والقضايا العمالية من رواتب ومكافأة نهاية خدمة، والأرصدة البنكية.", "يعمل محامٍ سعودي مرخّص نيابةً عن العميل، والعميل يتابع كل شيء أينما كان وبلغته."],
     name: "الاسم", email: "البريد الإلكتروني", message: "الرسالة", send: "إرسال", sent: "شكراً، وصلتنا رسالتك.", error: "اكتب الاسم وبريداً صحيحاً والرسالة.",
     inbox: "الرسائل والمقترحات والشكاوى", becomePartner: "للانضمام كشريك تواصل معنا",
     how: "كيف تعمل المنصة",
@@ -421,7 +421,7 @@ const ar: Msgs = {
   labour: { more: "مهلة القضية العمالية وتفاصيلها" },
   status: { open: "قائمة", closed: "مغلقة", close: "إغلاق القضية" },
   reviews: {
-    title: "آراء العملاء", lead: "تقييمات من تابعوا قضاياهم عبر حقوقي.", empty: "لا توجد تقييمات بعد.",
+    title: "آراء العملاء", lead: "تقييمات من تابعوا قضاياهم عبر أمانة المغترب.", empty: "لا توجد تقييمات بعد.",
     average: (a, n) => `${a} من 5 · ${n} تقييم`, write: "قيّم المحامي", rating: "التقييم", comment: "رأيك (اختياري)",
     submit: "أرسل التقييم", thanks: "شكراً! يُنشر تقييمك بعد المراجعة.", pending: "بانتظار المراجعة",
     approve: "نشر", hide: "إخفاء", stars: (n) => `${n} نجوم`, yours: "تقييمك",
@@ -429,7 +429,7 @@ const ar: Msgs = {
 };
 
 const en: Msgs = {
-  brand: "Huquqi",
+  brand: "Probashi Amanot",
   nav: { home: "Home", myCases: "My cases", newCase: "New case", lawyer: "Lawyer panel", admin: "Admin", login: "Log in", logout: "Log out" },
   home: {
     eyebrow: "For expatriate workers in Saudi Arabia and those who have returned",
@@ -481,13 +481,13 @@ const en: Msgs = {
     title: "Log in with your email", email: "Email", emailHint: "We send a 6-digit code to your email.", send: "Send code",
     code: "6-digit code", verify: "Log in", name: "Your name", badEmail: "Enter a valid email address.", badCode: "The code is wrong or expired.",
     rate: "Too many attempts. Try again in an hour.", codeSent: "We sent a code to:", devCode: (c) => `Demo mode: code ${c}`,
-    emailSubject: "Your Huquqi login code", emailBody: (c) => `Your login code: ${c}\nIt is valid for 10 minutes. If you did not ask for it, ignore this email.`,
+    emailSubject: "Your Probashi Amanot login code", emailBody: (c) => `Your login code: ${c}\nIt is valid for 10 minutes. If you did not ask for it, ignore this email.`,
     phone: "Mobile number", phoneHint: "For admins only.", adminLogin: "Admin login (mobile number)", emailLogin: "Log in with email", badPhone: "This number cannot log in.", sendFailed: "We could not send the code right now. Please try again shortly.",
   },
   cases: {
     title: "My cases", none: "No cases yet.", open: "Open a new case", type: "Type of problem", employer: "Company or sponsor name",
     exitDate: "Exit date", bank: "Bank name", description: "The facts, in brief", descriptionHint: "What happened and when, briefly, in any language.",
-    submit: "Submit case", whatsTitle: "Contact us on WhatsApp", whatsLead: "For a quick reply, message us on WhatsApp. Your case number is included.", whatsBtn: "Message us on WhatsApp", whatsMsg: (ref: string) => `Hello, I submitted case ${ref} on Huquqi.`, created: "Case submitted. You will get a reply within 3 days, and at most 10 days.", replyWindow: "You will get a reply within 3 days, and at most 10 days.", timeline: "Progress", updates: "Updates",
+    submit: "Submit case", whatsTitle: "Contact us on WhatsApp", whatsLead: "For a quick reply, message us on WhatsApp. Your case number is included.", whatsBtn: "Message us on WhatsApp", whatsMsg: (ref: string) => `Hello, I submitted case ${ref} on Probashi Amanot.`, created: "Case submitted. You will get a reply within 3 days, and at most 10 days.", replyWindow: "You will get a reply within 3 days, and at most 10 days.", timeline: "Progress", updates: "Updates",
     noUpdates: "No updates yet.", documents: "Documents", upload: "Upload", noDocs: "No documents uploaded.", lawyer: "Lawyer",
     noLawyer: "Waiting for a lawyer", deadline: "Labour claim deadline", channel: "Official channel", message: "Message your lawyer", send: "Send",
     formats: "PDF, images or Word, up to 1,000 pages (500 MB per file); you can pick several files at once.",
@@ -543,7 +543,7 @@ const en: Msgs = {
     partners: "Our partners", partnersLead: "Who we work with.",
     partnersBody: ["Licensed Saudi lawyers and law firms, who act under power of attorney.", "Certified translation offices, for court and government documents.", "Organisations in Bangladesh that serve migrant and returning workers."],
     about: "About us",
-    aboutBody: ["Huquqi helps Bangladeshi workers in Saudi Arabia and those who have returned with their cases and rights there: general, court and commercial cases, investment and Premium Residency, powers of attorney, document translation and attestation, Hajj and Umrah visas, labour claims for salary and end-of-service benefit, and bank balances.", "A licensed Saudi lawyer acts on the client's behalf, and the client follows everything wherever they are, in their own language."],
+    aboutBody: ["Probashi Amanot helps Bangladeshi workers in Saudi Arabia and those who have returned with their cases and rights there: general, court and commercial cases, investment and Premium Residency, powers of attorney, document translation and attestation, Hajj and Umrah visas, labour claims for salary and end-of-service benefit, and bank balances.", "A licensed Saudi lawyer acts on the client's behalf, and the client follows everything wherever they are, in their own language."],
     name: "Name", email: "Email", message: "Message", send: "Send", sent: "Thank you, we received your message.", error: "Enter your name, a valid email and a message.",
     inbox: "Messages, suggestions & complaints", becomePartner: "To become a partner, contact us",
     how: "How it works",
@@ -582,7 +582,7 @@ const en: Msgs = {
   labour: { more: "Labour claim deadline and details" },
   status: { open: "Open", closed: "Closed", close: "Close case" },
   reviews: {
-    title: "What clients say", lead: "Ratings from people who followed their cases through Huquqi.", empty: "No reviews yet.",
+    title: "What clients say", lead: "Ratings from people who followed their cases through Probashi Amanot.", empty: "No reviews yet.",
     average: (a, n) => `${a} / 5 · ${n} reviews`, write: "Rate your lawyer", rating: "Rating", comment: "Your comment (optional)",
     submit: "Send review", thanks: "Thank you! Your review is published after a check.", pending: "Waiting for review",
     approve: "Publish", hide: "Hide", stars: (n) => `${n} stars`, yours: "Your review",
