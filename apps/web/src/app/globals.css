@@ -239,3 +239,47 @@ button.brand{background:none;border:0;padding:0;cursor:pointer;font-family:inher
 .join-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .join-pick a{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
 .join-pick a.on{border-color:var(--green);background:var(--green);color:var(--green-ink)}
+
+/* Owning property: full page with the Saudi map */
+.re-page{max-width:1080px}
+.re-map{display:grid;gap:14px}
+.re-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.re-grid{grid-template-columns:1fr}}
+.re-svg{margin:0}
+.re-svg svg{width:100%;height:auto;display:block;direction:ltr}
+.re-svg path{stroke:var(--card);stroke-width:1.5;stroke-linejoin:round}
+.re-svg path.lvl1{fill:color-mix(in srgb,var(--sky) 14%,var(--paper))}
+.re-svg path.lvl2{fill:color-mix(in srgb,var(--sky) 45%,var(--paper))}
+.re-svg path.lvl3{fill:color-mix(in srgb,var(--green) 70%,var(--paper))}
+.re-city{cursor:pointer;outline:none}
+.re-city circle{fill:#fff;stroke:var(--band);stroke-width:2.5;transition:r .15s}
+.re-city circle.hit{fill:transparent;stroke:none}
+.re-city.on circle:not(.hit){fill:#F2B705;stroke:var(--band)}
+.re-city:focus-visible circle:not(.hit){stroke:#F2B705;stroke-width:4}
+.re-city text{font-size:15px;font-weight:700;fill:var(--band);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.re-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.re-legend span{display:inline-flex;align-items:center;gap:6px}
+.re-legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.re-legend i.lvl1{background:color-mix(in srgb,var(--sky) 14%,var(--paper));border:1px solid var(--line)}
+.re-legend i.lvl2{background:color-mix(in srgb,var(--sky) 45%,var(--paper))}
+.re-legend i.lvl3{background:color-mix(in srgb,var(--green) 70%,var(--paper))}
+.re-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.re-card img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block;background:var(--line);animation:re-in .35s ease}
+@keyframes re-in{from{opacity:.2}to{opacity:1}}
+.re-card h3{font-size:20px;margin:0}
+.re-price{margin:0;display:grid;gap:8px}
+.re-price dt{font-size:13px;color:var(--muted)}
+.re-price dd{margin:2px 0 0;font-size:15px}
+.re-price dd b{font-size:22px;color:var(--green)}
+.re-bar{position:relative;height:8px;border-radius:8px;background:var(--line)}
+.re-bar i{position:absolute;top:0;bottom:0;border-radius:8px;background:color-mix(in srgb,var(--sky) 70%,transparent)}
+.re-bar b{position:absolute;top:-3px;width:4px;height:14px;border-radius:2px;background:var(--band);transform:translateX(-50%)}
+.re-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.re-chips button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600}
+.re-chips button span{font-size:12.5px;color:var(--muted);font-weight:500}
+.re-chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.re-chips button[aria-pressed=true] span{color:#DCEBFF}
+.re-chips button:focus-visible{outline:3px solid var(--sky)}
+.starter-only .box3{padding:0}
+a.starter-head{color:inherit;text-decoration:none}
+@media (max-width:760px){.re-city text{font-size:22px;stroke-width:5px}}

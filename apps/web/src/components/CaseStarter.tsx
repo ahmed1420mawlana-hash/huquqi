@@ -2,6 +2,7 @@
 import { CaseIcon } from "./CaseIcon";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   CASE_GROUPS, CASE_TYPES, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
 } from "@huquqi/core";
@@ -10,6 +11,7 @@ import { uploadFiles } from "@/lib/upload-client";
 import { createCase } from "@/app/cases/actions";
 
 const DRAFT = "hq_case_draft";
+type Offered = (typeof CASE_GROUPS)[number]["types"][number];
 type Draft = { type: CaseType; description: string; requests: string; exitDate: string };
 
 function readDraft(): Draft | null {
@@ -27,11 +29,11 @@ function readDraft(): Draft | null {
  * typed while they log in, and land back here with it filled in.
  */
 export function CaseStarter({
-  locale, direct, loggedIn, initialType,
-}: { locale: Locale; direct: boolean; loggedIn: boolean; initialType?: CaseType }) {
+  locale, direct, loggedIn, initialType, only,
+}: { locale: Locale; direct: boolean; loggedIn: boolean; initialType?: CaseType; only?: Offered }) {
   const t = messages[locale];
   const router = useRouter();
-  const [open, setOpen] = useState<CaseType | null>(initialType ?? null);
+  const [open, setOpen] = useState<CaseType | null>(only ?? initialType ?? null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -80,6 +82,48 @@ export function CaseStarter({
     router.push(`/cases/${r.id}?created=1${failed ? "&upload=failed" : ""}`);
   }
 
+  function renderForm(type: Offered, d: Draft | null) {
+    return (
+      <form id={`case-${type}`} className="box3" onSubmit={(e) => onSubmit(e, type)}>
+        {d && <p className="okmsg" style={{ margin: 0 }}>{t.cases.reattach}</p>}
+        <TypeInfo type={type} exit={exit} locale={locale} />
+        <label className="f" htmlFor="description">
+          <span className="box-title"><b className="num">{localNum(1, locale)}</b>{t.cases.description}</span>
+          <span className="hint">{t.cases.box[type].facts}</span>
+          <textarea id="description" name="description" required defaultValue={d?.description ?? ""} />
+        </label>
+        <label className="f" htmlFor="requests">
+          <span className="box-title"><b className="num">{localNum(2, locale)}</b>{t.cases.requests}</span>
+          <span className="hint">{t.cases.box[type].requests}</span>
+          <textarea id="requests" name="requests" required defaultValue={d?.requests ?? ""} />
+        </label>
+        <label className="f" htmlFor="files">
+          <span className="box-title"><b className="num">{localNum(3, locale)}</b>{t.cases.documents}</span>
+          <span className="hint">{t.cases.box[type].docs} {t.cases.formats}</span>
+          <input id="files" name="files" type="file" multiple accept={ACCEPT} />
+        </label>
+        {(isLabourType(type) || type === "bank") && (
+          <label className="f small" htmlFor="exitDate">
+            {t.cases.exitDate}
+            <input id="exitDate" name="exitDate" type="date" value={exit} onChange={(e) => setExit(e.target.value)} />
+          </label>
+        )}
+        {error && <p className="err" role="alert">{error}</p>}
+        {progress && (
+          <p className="hint num" role="status" style={{ margin: 0 }}>
+            {t.cases.uploading(localNum(progress.done, locale), localNum(progress.total, locale))}
+          </p>
+        )}
+        <div><button className="btn" disabled={pending}>{loggedIn ? t.cases.submit : t.cases.loginToSend}</button></div>
+      </form>
+    );
+  }
+
+  if (only) {
+    const d = draft?.type === only ? draft : null;
+    return <div className="starter-only">{renderForm(only, d)}</div>;
+  }
+
   return (
     <div className="starter-groups">
     {CASE_GROUPS.map((g) => (
@@ -91,6 +135,12 @@ export function CaseStarter({
         const d = draft?.type === type ? draft : null;
         return (
           <li key={type} className={isOpen ? "open" : ""}>
+            {type === "realestate" && !only ? (
+              <Link href="/realestate" className="starter-head" data-type={type}>
+                <span className="starter-title"><CaseIcon type={type} /><span>{t.caseType[type]}</span></span>
+                <span aria-hidden="true" className="chev">{locale === "ar" ? "←" : "→"}</span>
+              </Link>
+            ) : (
             <button
               type="button"
               className="starter-head"
@@ -102,40 +152,8 @@ export function CaseStarter({
               <span className="starter-title"><CaseIcon type={type} /><span>{t.caseType[type]}</span></span>
               <span aria-hidden="true" className="chev">{isOpen ? "−" : "+"}</span>
             </button>
-            {isOpen && (
-              <form id={`case-${type}`} className="box3" onSubmit={(e) => onSubmit(e, type)}>
-                {d && <p className="okmsg" style={{ margin: 0 }}>{t.cases.reattach}</p>}
-                <TypeInfo type={type} exit={exit} locale={locale} />
-                <label className="f" htmlFor="description">
-                  <span className="box-title"><b className="num">{localNum(1, locale)}</b>{t.cases.description}</span>
-                  <span className="hint">{t.cases.box[type].facts}</span>
-                  <textarea id="description" name="description" required defaultValue={d?.description ?? ""} />
-                </label>
-                <label className="f" htmlFor="requests">
-                  <span className="box-title"><b className="num">{localNum(2, locale)}</b>{t.cases.requests}</span>
-                  <span className="hint">{t.cases.box[type].requests}</span>
-                  <textarea id="requests" name="requests" required defaultValue={d?.requests ?? ""} />
-                </label>
-                <label className="f" htmlFor="files">
-                  <span className="box-title"><b className="num">{localNum(3, locale)}</b>{t.cases.documents}</span>
-                  <span className="hint">{t.cases.box[type].docs} {t.cases.formats}</span>
-                  <input id="files" name="files" type="file" multiple accept={ACCEPT} />
-                </label>
-                {(isLabourType(type) || type === "bank") && (
-                  <label className="f small" htmlFor="exitDate">
-                    {t.cases.exitDate}
-                    <input id="exitDate" name="exitDate" type="date" value={exit} onChange={(e) => setExit(e.target.value)} />
-                  </label>
-                )}
-                {error && <p className="err" role="alert">{error}</p>}
-                {progress && (
-                  <p className="hint num" role="status" style={{ margin: 0 }}>
-                    {t.cases.uploading(localNum(progress.done, locale), localNum(progress.total, locale))}
-                  </p>
-                )}
-                <div><button className="btn" disabled={pending}>{loggedIn ? t.cases.submit : t.cases.loginToSend}</button></div>
-              </form>
             )}
+            {isOpen && renderForm(type, d)}
           </li>
         );
       })}
@@ -147,7 +165,7 @@ export function CaseStarter({
 }
 
 /** What applies to this type of case. Labour details stay folded inside the labour options. */
-function TypeInfo({ type, exit, locale }: { type: CaseType; exit: string; locale: Locale }) {
+export function TypeInfo({ type, exit, locale }: { type: CaseType; exit: string; locale: Locale }) {
   const t = messages[locale];
   const exitDate = /^\d{4}-\d{2}-\d{2}$/.test(exit) ? new Date(exit + "T00:00:00Z") : null;
   if (isLabourType(type)) {
