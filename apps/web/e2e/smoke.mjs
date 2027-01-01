@@ -48,7 +48,7 @@ try {
   const w = await (await newPage({ viewport: { width: 400, height: 860 } })).newPage();
   await w.goto(BASE + "/");
   ok((await w.locator("html").getAttribute("lang")) === "bn", "default language is Bengali");
-  ok(await w.locator(".marks li").count() === 3, "home shows scales, gavel and flag");
+  ok(await w.locator(".marks li").count() === 0, "home no longer shows the three icon boxes");
   ok(await w.locator("section.gallery").count() === 1, "photos and videos section on the home page");
   ok(await w.locator(".hero details.more, .hero .res").count() === 0, "no labour details on the home page itself");
   ok(await w.locator(".starter-head").count() === 10, "ten options, salary and end of service merged, property ownership added");
@@ -69,9 +69,11 @@ try {
   ok(!(await w.locator("#case-labour details.more .res").first().isVisible()), "and folded away");
   await w.click('.starter-head[data-type="hajj"]');
   ok(await seen(w, "#case-hajj .res >> text=নুসুক"), "Hajj and Umrah option explains itself");
+  ok(await w.locator(".starter-group").count() === 3, "home options are in three groups");
   // The platform name opens the site menu; the contact and feedback forms reach the admin.
   await w.click("button.brand");
-  ok(await w.locator("#site-menu a").count() === 10, "brand menu lists contact, feedback, partners, about and more");
+  ok(await w.locator("#site-menu a").count() === 9, "brand menu lists contact, feedback, partners, about and more");
+  ok(await w.locator("#site-menu ul").count() === 3, "site menu is in three groups");
   await w.click('#site-menu a[href="/feedback"]');
   await w.waitForURL("**/feedback");
   ok(await w.locator("#site-menu").waitFor({ state: "detached", timeout: 5000 }).then(() => true, () => false), "menu closes after choosing");

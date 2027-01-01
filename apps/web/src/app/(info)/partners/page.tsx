@@ -21,7 +21,6 @@ export default async function Partners() {
           </li>
         ))}
       </ul>
-      <ul className="info-list">{t.info.partnersBody.map((p) => <li key={p} className="card">{p}</li>)}</ul>
       <div><Link href="/contact" className="btn ghost">{t.info.becomePartner}</Link></div>
     </div>
   );

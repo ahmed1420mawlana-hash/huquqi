@@ -24,7 +24,7 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ a
       </div>
       {body.map((p) => <p key={p} style={{ margin: 0 }}>{p}</p>)}
       {!user ? (
-        <div><Link href={`/login?next=${encodeURIComponent(here)}`} className="btn">{t.staff.applyLogin}</Link></div>
+        <div><Link href={`/login?next=${here}`} className="btn">{t.staff.applyLogin}</Link></div>
       ) : kind === "lawyer" && user.role === "LAWYER" ? (
         <p className="okmsg" style={{ margin: 0 }}>{t.staff.alreadyLawyer}</p>
       ) : (

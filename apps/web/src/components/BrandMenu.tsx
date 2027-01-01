@@ -47,7 +47,7 @@ export function BrandMenu({ locale }: { locale: Locale }) {
         <nav id="site-menu" className="site-menu" aria-label={t.info.menu}>
           {groups.map((g, i) => (
             <ul key={i} aria-label={t.info.menuGroups[i]}>
-              <li className="menu-head" aria-hidden="true">{t.info.menuGroups[i]}</li>
+              {g.length > 1 && <li className="menu-head" aria-hidden="true">{t.info.menuGroups[i]}</li>}
               {g.map((l) => (
                 <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link></li>
               ))}
