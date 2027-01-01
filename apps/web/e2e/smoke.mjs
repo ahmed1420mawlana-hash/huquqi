@@ -10,7 +10,7 @@ import path from "node:path";
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const SHOTS = process.env.SHOTS_DIR;
 const seen = (page, sel) => page.locator(sel).first().waitFor({ timeout: 10000 }).then(() => true, () => false);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("✓", m); };
 
 // On a password-protected demo deployment, pass DEMO_PASSWORD to get past the gate.
@@ -44,6 +44,55 @@ async function login(page, email, name) {
 }
 
 try {
+  // Start your case: a visitor explains by voice, attaches any kind of file, gives contact details,
+  // confirms the email code on the same page, and the case opens with everything in it.
+  {
+    const st = await (await newPage({ viewport: { width: 400, height: 860 }, permissions: ["microphone"] })).newPage();
+    await st.goto(BASE + "/");
+    ok(await st.locator(".hero a.btn").getAttribute("href") === "/start", "home 'start your case' button opens the start form");
+    await st.click(".hero a.btn");
+    await st.waitForURL("**/start");
+    const boxes = await st.locator(".start-form > .f").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "explain" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[name=contactEmail]") ? "contact" : "?"));
+    ok(boxes.join(",") === "explain,file,contact", "start form: explain, then files, then contact details");
+    ok(await st.locator('.start-form input[type=file]').getAttribute("accept") === null, "files of any format are accepted");
+    ok(await st.locator(".seg button").count() === 2, "explain by writing or by voice");
+    await st.click('.seg button[data-mode="voice"]');
+    await st.click(".btn.rec");
+    await seen(st, ".rec-live");
+    await st.waitForTimeout(1500);
+    await st.click(".btn.rec.on");
+    await seen(st, ".voice audio");
+    ok(true, "voice recorded and can be played back before sending");
+    const odd = path.join(tmpdir(), "hq-notes.xyz");
+    writeFileSync(odd, "<script>alert(1)</script> any kind of file");
+    const sheet = path.join(tmpdir(), "hq-salary.xlsx");
+    writeFileSync(sheet, "PK fake xlsx");
+    await st.setInputFiles("#files", [odd, sheet]);
+    await st.fill('input[name="contactName"]', "Rahim Uddin");
+    ok(await st.locator('input[name="nationality"]').inputValue() === "বাংলাদেশি", "nationality starts as Bangladeshi");
+    await st.fill('input[name="contactPhone"]', "+8801711223344");
+    await st.click(".start-form button[type=submit]");
+    ok(await seen(st, ".start-form .err"), "email is required");
+    const em = `start${Date.now()}@huquqi.test`;
+    await st.fill('input[name="contactEmail"]', em);
+    await st.click(".start-form button[type=submit]");
+    await seen(st, ".devcode");
+    ok(await st.locator(".voice audio").count() === 1, "the recording is still there while the visitor confirms the code");
+    await st.fill("#code", (await st.locator(".devcode").textContent()).match(/\d{6}/)[0]);
+    await st.click(".start-form button[type=submit]");
+    await st.waitForURL(/\/cases\/[^/]+\?created=1/, { timeout: 60000 });
+    ok(await seen(st, ".case-contact"), "case created from the start form");
+    const contact = await st.locator(".case-contact").textContent();
+    ok(["Rahim Uddin", "বাংলাদেশি", "+8801711223344", em].every((x) => contact.includes(x)), "name, nationality, mobile and email shown on the case");
+    ok(await st.locator(".doc-audio").count() === 1, "voice message attached and playable on the case");
+    const names = await st.locator(".list .item span:first-child").allTextContents();
+    ok(names.some((n) => n.endsWith(".xyz")) && names.some((n) => n.endsWith(".xlsx")), "files of unusual formats uploaded");
+    const oddHref = await st.locator(".list .item", { hasText: ".xyz" }).getAttribute("href");
+    const oddRes = await st.request.get(BASE + oddHref);
+    ok(oddRes.headers()["content-type"] === "application/octet-stream" && oddRes.headers()["content-disposition"].startsWith("attachment"), "unknown formats are only downloaded, never opened in the browser");
+    await st.close();
+  }
+
   // Worker in Bengali: wrong code is rejected, then logs in and opens a case.
   const w = await (await newPage({ viewport: { width: 400, height: 860 } })).newPage();
   await w.goto(BASE + "/");
@@ -51,15 +100,43 @@ try {
   ok(await w.locator(".marks li").count() === 0, "home no longer shows the three icon boxes");
   ok(await w.locator("section.gallery").count() === 1, "photos and videos section on the home page");
   ok(await w.locator(".hero details.more, .hero .res").count() === 0, "no labour details on the home page itself");
-  ok(await w.locator(".starter-head").count() === 10, "ten options, salary and end of service merged, property ownership added");
+  ok(await w.locator(".starter-head").count() === 11, "eleven options, salary and end of service merged, property ownership and contracts added");
+  ok(await w.locator('.starter-group').nth(2).locator('.starter-head').first().getAttribute("data-type") === "contracts", "contracts option leads the paperwork and services group");
+  await w.click('.starter-head[data-type="contracts"]');
+  const cf = w.locator("#case-contracts");
+  ok(await cf.locator("select#kind option").count() === 6 && await cf.locator("textarea").count() === 1, "contracts: details box with the contract type (commercial, construction, employment...)");
+  const order = await cf.locator(":scope > .f").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "details" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[type=checkbox]") ? "need" : "?"));
+  ok(order.join(",") === "details,file,need", "contracts boxes in order: details, then file upload, then what is needed");
+  ok(await cf.locator('input[name="need"]').count() === 3, "contracts: drafting, review or notarisation");
+  await w.click('.starter-head[data-type="contracts"]');
+  ok(await w.locator('a.starter-head[data-type="realestate"]').getAttribute("href") === "/realestate", "property option opens its own full page, not a dropdown");
   await w.click('.starter-head[data-type="realestate"]');
-  ok(await w.locator("#case-realestate .res.realestate .rules > div").count() === 6, "property option shows ownership rules before the boxes");
-  ok(await w.locator("#case-realestate textarea, #case-realestate input[type=file]").count() === 3, "property option has the three boxes");
+  await w.waitForURL("**/realestate");
+  ok(await w.locator(".re-svg path").count() === 13, "property page shows the Saudi map with its 13 regions");
+  ok(await w.locator(".re-svg path.lvl3").count() === 3 && await w.locator(".re-legend span").count() === 4, "regions are shaded by how much people want to live there, with a legend");
+  ok(await w.locator(".re-city").count() === 9 && await w.locator(".re-chips button").count() === 9, "nine cities on the map and as buttons");
+  ok((await w.locator(".re-card h3").textContent()) === "রিয়াদ" && (await w.locator(".re-price dd").first().textContent()).includes("৩,২৮১"), "Riyadh is picked first with its median price in Bengali digits");
+  await w.click('[data-city="makkah"] circle.hit');
+  ok((await w.locator(".re-card h3").textContent()) === "মক্কা" && (await w.locator(".re-price dd").nth(1).textContent()).includes("৮০০ – ২০,০০০"), "tapping Makkah shows its lowest and highest price per metre");
+  ok((await w.locator(".re-card img").getAttribute("src")).includes("images.unsplash.com/photo-1707386929234"), "each city has its own photo");
+  ok(await w.locator("#case-realestate .res.realestate .rules > div").count() === 6, "property page shows ownership rules before the boxes");
+  ok(await w.locator("#case-realestate textarea, #case-realestate input[type=file]").count() === 3, "property page has the three boxes");
   ok(!(await w.locator("#case-realestate .box3 .hint, #case-realestate .hint").allTextContents()).join(" ").match(/বেতন|ব্যাংক স্টেটমেন্ট/), "property boxes have their own hints, not salary or bank ones");
-  await w.click("#case-realestate details.holy summary");
-  ok(await w.locator("#case-realestate details.holy figure").count() === 6 && (await w.locator("#case-realestate details.holy blockquote").first().textContent()).includes("الْبَلَدَ آمِنًا"), "Makkah and Madinah section shows the verse and hadiths");
-  ok((await w.locator("#case-realestate details.holy audio").first().getAttribute("src")).endsWith("Abdurrahmaan_As-Sudais_192kbps/014035.mp3"), "verse plays in Al-Sudais's voice");
-  await w.click('.starter-head[data-type="realestate"]');
+  ok(await w.locator(".re-zones .core").count() === 11 && await w.locator(".re-legend i.zone").count() === 1, "red marks show the zones where non-Saudis may own");
+  ok((await w.locator(".re-zone-list").first().textContent()).includes("নিওম") && (await w.locator(".re-home").textContent()).includes("মক্কা"), "zone list and the one-home rule for ordinary residents");
+  ok(await w.locator("#case-realestate details.holy").count() === 0, "Makkah and Madinah is no longer a dropdown");
+  await w.click("#case-realestate a.re-holy-cta");
+  await w.waitForURL("**/realestate/makkah-madinah");
+  ok(await w.locator(".holy-who li").count() === 4 && await w.locator(".holy-who li.no").count() === 1, "who may own in Makkah and Madinah, ordinary and premium residents included");
+  ok(await w.locator('.holy-city[data-city="makkah"] .holy-zones li').count() === 10 && await w.locator('.holy-city[data-city="madinah"] .holy-zones li').count() === 9, "zones listed for each city");
+  await w.waitForSelector(".holy-map.leaflet-container");
+  ok(await w.locator(".holy-map path.leaflet-interactive").count() >= 2, "each city map draws the red zone circle");
+  ok((await w.locator('.holy-city[data-city="makkah"] .holy-price').textContent()).includes("৩,৬৫০"), "Makkah apartment price per metre");
+  ok(await w.locator(".holy-contacts li").count() === 9 && !(await w.locator(".holy-contacts").textContent()).match(/\+?9665\d{8}|05\d{8}/), "contacts are names only, with no phone numbers");
+  ok(await w.locator(".holy-virtues figure").count() === 6 && (await w.locator(".holy-virtues blockquote").first().textContent()).includes("الْبَلَدَ آمِنًا"), "Makkah and Madinah virtues show the verse and hadiths");
+  ok((await w.locator(".holy-virtues audio").first().getAttribute("src")).endsWith("Abdurrahmaan_As-Sudais_192kbps/014035.mp3"), "verse plays in Al-Sudais's voice");
+  ok(await w.locator(".holy-photos img").count() === 11 && (await w.locator(".holy-photos img").first().getAttribute("src")).startsWith("https://upload.wikimedia.org/"), "historic photos fill the end of the page");
+  await w.goto(BASE + "/");
   for (const k of ["accident", "property"]) ok(await w.locator(`.starter-head[data-type="${k}"]`).count() === 0, `no ${k} option`);
   ok(await w.locator('.starter-head[data-type="translation"]').textContent().then((x) => x.includes("সত্যায়ন")), "translation option includes attestation");
   for (const k of ["poa", "invest"]) ok(await w.locator(`.starter-head[data-type="${k}"]`).count() === 1, `${k} option`);
@@ -84,7 +161,7 @@ try {
   await w.fill("#c-body", complaint);
   await w.click("form:has(#c-body) button.btn");
   ok(await seen(w, ".okmsg"), "complaint sent");
-  for (const p of ["/contact", "/partners", "/about", "/how", "/faq", "/join", "/join/provider", "/privacy"]) {
+  for (const p of ["/contact", "/partners", "/about", "/how", "/faq", "/join", "/join/provider", "/privacy", "/realestate", "/realestate/makkah-madinah"]) {
     ok((await w.goto(BASE + p)).status() === 200 && (await w.locator("h1").count()) === 1, `${p} page loads`);
   }
 
@@ -135,6 +212,23 @@ try {
   const wa = await w.locator("#whatsapp a.btn.wa").getAttribute("href");
   ok(/^https:\/\/wa\.me\/8801700000000\?text=/.test(wa) && decodeURIComponent(wa).includes(ref), "whatsapp link with case ref");
   ok(await seen(w, "text=খিদমার টাকা আদায় করুন।"), "requests shown on case");
+  {
+    const c = await (await newPage({ viewport: { width: 400, height: 860 }, storageState: await w.context().storageState() })).newPage();
+    await c.goto(BASE + "/cases/new");
+    await c.click('.starter-head[data-type="contracts"]');
+    await c.selectOption("#kind", "contracting");
+    await c.fill("#case-contracts #description", "বাড়ি বানানোর ঠিকাদারি চুক্তি, ৩ মাসে কাজ শেষ। test");
+    await c.click("#case-contracts button.btn");
+    ok(await seen(c, "#case-contracts .err"), "contracts: must pick at least one of drafting, review or notarisation");
+    await c.check('#case-contracts input[name="need"][value="draft"]');
+    await c.check('#case-contracts input[name="need"][value="attest"]');
+    await c.click("#case-contracts button.btn");
+    await c.waitForURL(/\/cases\/[^/]+\?created=1/, { timeout: 60000 });
+    ok(await seen(c, "text=চুক্তি লেখা ও যাচাই"), "contract request created");
+    const body = await c.locator("main").textContent();
+    ok(body.includes("ঠিকাদারি (নির্মাণ)") && body.includes("নতুন চুক্তি লেখা") && body.includes("সত্যায়ন (নোটারি)"), "the lawyer sees the contract type and what is needed");
+    await c.close();
+  }
   ok(await w.locator('a.item[href^="/api/documents/"]').count() === 2, "documents uploaded with the case, incl. a 15 MB file");
   ok(!(await w.locator(".track").count()), "no stage tracking");
   ok(await w.locator("details.more .res.alert").count() === 1, "deadline on the case is inside the labour details");

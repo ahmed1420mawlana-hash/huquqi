@@ -1,4 +1,4 @@
-import { CHANNEL, formatDate, isLabourType, labourDeadline, localNum, type CaseType } from "@huquqi/core";
+import { CHANNEL, formatDate, isLabourType, labourDeadline, localNum, type CaseType, START_TEXT } from "@huquqi/core";
 import { canWorkOn, isVerifiedLawyer, loadCaseFor } from "@/lib/access";
 import { getT } from "@/lib/locale";
 import { requireUser } from "@/lib/session";
@@ -90,6 +90,18 @@ export default async function CasePage({
               </>
             )}
           </section>
+
+          {(c.contactName || c.contactPhone || c.contactEmail) && (
+            <section className="card stack case-contact">
+              <h2>{START_TEXT[locale].contact}</h2>
+              <dl>
+                {c.contactName && <div><dt>{START_TEXT[locale].name}</dt><dd>{c.contactName}</dd></div>}
+                {c.nationality && <div><dt>{START_TEXT[locale].nationality}</dt><dd>{c.nationality}</dd></div>}
+                {c.contactPhone && <div><dt>{START_TEXT[locale].phone}</dt><dd dir="ltr" className="num">{c.contactPhone}</dd></div>}
+                {c.contactEmail && <div><dt>{START_TEXT[locale].email}</dt><dd dir="ltr">{c.contactEmail}</dd></div>}
+              </dl>
+            </section>
+          )}
         </div>
 
         <div className="stack">
@@ -167,6 +179,7 @@ export default async function CasePage({
                       <span>{d.filename}</span>
                       <span className="muted num" style={{ fontSize: 13 }}>{d.size >= 1048576 ? `${(d.size / 1048576).toFixed(1)} MB` : `${Math.ceil(d.size / 1024)} KB`}</span>
                     </a>
+                    {d.mime.startsWith("audio/") && <audio className="doc-audio" controls preload="none" src={`/api/documents/${d.id}`} />}
                   </li>
                 ))}
               </ul>

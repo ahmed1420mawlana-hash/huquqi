@@ -8,6 +8,7 @@ export const CASE_TYPES = [
   "commercial", // commercial disputes: debts, contracts, a business or partnership
   "invest", // investing in Saudi Arabia and Premium Residency
   "realestate", // owning property and a home in Saudi Arabia
+  "contracts", // drafting, reviewing and notarising contracts
   "poa", // issuing a power of attorney
   "translation", // certified translation and attestation of documents
   "hajj", // Hajj and Umrah visas
@@ -56,6 +57,7 @@ export const CHANNEL: Record<CaseType, string> = {
   hajj: "Nusuk",
   commercial: "Commercial Court (Najiz)",
   poa: "Saudi Embassy (Dhaka) / Najiz",
+  contracts: "Lawyer / Najiz (notarisation)",
   invest: "MISA / Premium Residency Center",
   realestate: "Real Estate General Authority / Real Estate Registry",
   general: "Najiz",
@@ -80,6 +82,6 @@ export function nextStages(current: Stage): Stage[] {
 export const CASE_GROUPS = [
   { key: "cases", types: ["general", "court", "commercial", "labour"] },
   { key: "money", types: ["invest", "realestate", "bank"] },
-  { key: "services", types: ["poa", "translation", "hajj"] },
+  { key: "services", types: ["contracts", "poa", "translation", "hajj"] },
 ] as const;
 export type CaseGroup = (typeof CASE_GROUPS)[number]["key"];

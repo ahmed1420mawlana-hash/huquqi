@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { isVerifiedLawyer } from "@/lib/access";
 import { currentUser } from "@/lib/session";
 import { loadFile } from "@/lib/storage";
+import { ALLOWED_TYPES, OTHER } from "@/lib/documents";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await currentUser();
@@ -19,9 +20,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!body) return new Response("Not found", { status: 404 });
   return new Response(body, {
     headers: {
-      "Content-Type": doc.mime,
-      "Content-Disposition": `inline; filename*=UTF-8''${encodeURIComponent(doc.filename)}`,
+      // Only known types open in the browser; anything else is a plain download.
+      "Content-Type": ALLOWED_TYPES.has(doc.mime) && doc.mime !== OTHER ? doc.mime : OTHER,
+      "Content-Disposition": `${ALLOWED_TYPES.has(doc.mime) && doc.mime !== OTHER ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(doc.filename)}`,
       "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox",
       "Cache-Control": "private, no-store",
     },
   });

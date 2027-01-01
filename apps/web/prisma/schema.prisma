@@ -61,6 +61,10 @@ model Case {
   exitDate       DateTime?
   description    String // the facts, in brief
   requests       String? // what the worker asks for now
+  contactName    String? // contact details given on the "start your case" form
+  nationality    String?
+  contactPhone   String?
+  contactEmail   String?
   workerId       String
   worker         User      @relation("WorkerCases", fields: [workerId], references: [id])
   lawyerId       String?

@@ -1,7 +1,7 @@
 "use client";
 import { upload } from "@vercel/blob/client";
 import { registerDocument, uploadDocument } from "@/app/cases/actions";
-import { fileType } from "@/lib/documents";
+import { docType } from "@/lib/documents";
 
 /**
  * Uploads files to a case one by one. With `direct` (Vercel Blob configured) files go straight
@@ -21,7 +21,7 @@ export async function uploadFiles(
           access: "private",
           handleUploadUrl: "/api/upload",
           clientPayload: caseId,
-          contentType: fileType(file.name, file.type) || undefined,
+          contentType: docType(file.name, file.type),
           multipart: file.size > 8 * 1024 * 1024,
         });
         const r = await registerDocument(caseId, blob.pathname, file.name);
