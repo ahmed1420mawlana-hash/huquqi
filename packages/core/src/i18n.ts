@@ -82,6 +82,7 @@ type Msgs = {
     suggestion: string; complaint: string; kind: string; partners: string; partnersLead: string; partnersBody: string[];
     about: string; aboutBody: string[]; name: string; email: string; message: string; send: string; sent: string;
     error: string; inbox: string; becomePartner: string;
+    partnerList: { name: string; about: string; url: string; cta: string }[];
     how: string; howSteps: { title: string; body: string }[]; faq: string; faqItems: { q: string; a: string }[];
     privacy: string; privacyBody: string[]; joinLawyer: string; joinLawyerBody: string[]; joinLawyerCta: string;
     joinProvider: string; joinProviderBody: string[];
@@ -224,6 +225,7 @@ const bn: Msgs = {
     aboutBody: ["হুকুকি সৌদিতে থাকা ও সৌদি থেকে ফেরা বাংলাদেশি প্রবাসীদের সৌদি আরবে তাদের মামলা ও অধিকার আদায়ে সাহায্য করে: সাধারণ, আদালতের ও ব্যবসায়িক মামলা, বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি, ওকালা তৈরি, কাগজপত্র অনুবাদ ও সত্যায়ন, হজ ও উমরাহ ভিসা, বেতন ও খিদমার শ্রম মামলা, আর ব্যাংকের টাকা।", "সৌদি আরবের লাইসেন্সপ্রাপ্ত উকিল আপনার হয়ে কাজ করেন, আর আপনি যেখানেই থাকুন নিজের ভাষায় সব দেখতে পান।"],
     name: "নাম", email: "ইমেইল", message: "বার্তা", send: "পাঠান", sent: "ধন্যবাদ, আপনার বার্তা পৌঁছেছে।", error: "নাম, সঠিক ইমেইল ও বার্তা লিখুন।",
     inbox: "বার্তা, পরামর্শ ও অভিযোগ", becomePartner: "অংশীদার হতে চাইলে যোগাযোগ করুন",
+    partnerList: [{ name: "রিয়া আল-বাশাম দাতব্য সংস্থা", about: "দাতব্য কাজ, এতিম ও অসচ্ছলদের সেবা।", url: "https://www.facebook.com/profile.php?id=100071057090086", cta: "ফেসবুক পেজ দেখুন" }],
     how: "কীভাবে কাজ করে",
     howSteps: [
       { title: "বিষয় বেছে নিন", body: "মামলার ধরন বেছে নিয়ে তিনটি ঘর পূরণ করুন: ঘটনা, দাবি ও কাগজপত্র।" },
@@ -385,6 +387,7 @@ const ar: Msgs = {
     aboutBody: ["حقوقي منصة تساعد العمالة البنغلاديشية الوافدة في السعودية والعائدة منها في قضاياها وحقوقها هناك: القضايا العامة والقائمة في المحاكم والتجارية، والاستثمار والإقامة المميزة، وإصدار الوكالات، وترجمة المستندات ومصادقتها، وتأشيرات الحج والعمرة، والقضايا العمالية من رواتب ومكافأة نهاية خدمة، والأرصدة البنكية.", "يعمل محامٍ سعودي مرخّص نيابةً عن العميل، والعميل يتابع كل شيء أينما كان وبلغته."],
     name: "الاسم", email: "البريد الإلكتروني", message: "الرسالة", send: "إرسال", sent: "شكراً، وصلتنا رسالتك.", error: "اكتب الاسم وبريداً صحيحاً والرسالة.",
     inbox: "الرسائل والمقترحات والشكاوى", becomePartner: "للانضمام كشريك تواصل معنا",
+    partnerList: [{ name: "ريا البشام للأعمال الخيرية ورعاية الأيتام وغير القادرين", about: "أعمال خيرية ورعاية الأيتام وغير القادرين.", url: "https://www.facebook.com/profile.php?id=100071057090086", cta: "صفحتهم على فيسبوك" }],
     how: "كيف تعمل المنصة",
     howSteps: [
       { title: "اختر نوع القضية", body: "اختر الخيار المناسب وعبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات." },
@@ -546,6 +549,7 @@ const en: Msgs = {
     aboutBody: ["Huquqi helps Bangladeshi workers in Saudi Arabia and those who have returned with their cases and rights there: general, court and commercial cases, investment and Premium Residency, powers of attorney, document translation and attestation, Hajj and Umrah visas, labour claims for salary and end-of-service benefit, and bank balances.", "A licensed Saudi lawyer acts on the client's behalf, and the client follows everything wherever they are, in their own language."],
     name: "Name", email: "Email", message: "Message", send: "Send", sent: "Thank you, we received your message.", error: "Enter your name, a valid email and a message.",
     inbox: "Messages, suggestions & complaints", becomePartner: "To become a partner, contact us",
+    partnerList: [{ name: "Raya Al-Basham Charity", about: "Charity work and care for orphans and people in need.", url: "https://www.facebook.com/profile.php?id=100071057090086", cta: "Their Facebook page" }],
     how: "How it works",
     howSteps: [
       { title: "Pick your case", body: "Choose the type of case and fill in the three boxes: the facts, your requests and the documents." },

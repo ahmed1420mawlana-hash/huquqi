@@ -162,6 +162,9 @@ button.brand{background:none;border:0;padding:0;cursor:pointer;font-family:inher
 .site-menu a:hover,.site-menu a[aria-current=page]{background:var(--paper)}
 .narrow{max-width:760px;padding-block:24px}
 .info-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.partner-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.partner{display:flex;gap:14px;align-items:flex-start}
+.partner-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#1877F2;color:#fff}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .steps li{display:flex;gap:14px;align-items:flex-start}
 .steps li>b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--green-ink)}
