@@ -5,6 +5,7 @@ import { Reviews } from "@/components/Reviews";
 import { Gallery } from "@/components/Gallery";
 import { CaseStarter } from "@/components/CaseStarter";
 import { DailyArticle } from "@/components/DailyArticle";
+import { HeroFlags } from "@/components/HeroFlags";
 import { HeroPhotos } from "@/components/HeroPhotos";
 import { directUploads } from "@/lib/storage";
 import { visitCount } from "@/lib/visits";
@@ -28,6 +29,7 @@ export default async function Home() {
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
               <span>{t.visits.count}: <b>{localNum(visits, locale)}</b></span>
             </div>
+            <HeroFlags label={t.home.flags} />
           </div>
           {user?.role === "LAWYER" ? <div /> : (
             <div className="card stack" id="start">

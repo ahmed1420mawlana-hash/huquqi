@@ -34,7 +34,7 @@ export function formatDate(d: Date, l: Locale): string {
 type Msgs = {
   brand: string;
   nav: { home: string; myCases: string; newCase: string; lawyer: string; admin: string; login: string; logout: string };
-  home: { eyebrow: string; title: string; lead: string; cta: string; groups: Record<"cases" | "money" | "services", string>; checkTitle: string; checkLead: string; pick: string; pickLead: string };
+  home: { eyebrow: string; title: string; lead: string; cta: string; groups: Record<"cases" | "money" | "services", string>; checkTitle: string; checkLead: string; pick: string; pickLead: string; flags: string };
   check: {
     issues: string; exitDate: string; bank: string; stopped: string; empty: string;
     labourTitle: string; daysLeft: (n: string) => string; labourBody: (date: string) => string;
@@ -124,7 +124,7 @@ const bn: Msgs = {
     groups: { cases: "মামলা ও আদালত", money: "টাকা ও সম্পত্তি", services: "কাগজপত্র ও সেবা" },
     cta: "মামলা শুরু করুন",
     checkTitle: "বিনামূল্যে আপনার অবস্থা যাচাই করুন",
-    checkLead: "৩টি প্রশ্নের উত্তর দিন। আমরা জানাব কোন অধিকার এখনো আদায় করা যায় এবং কত সময় বাকি।", pick: "কোন বিষয়ে সাহায্য চান?", pickLead: "একটি বিষয় বেছে নিন, তারপর তিনটি ঘর পূরণ করুন: ঘটনা, দাবি ও কাগজপত্র।" },
+    checkLead: "৩টি প্রশ্নের উত্তর দিন। আমরা জানাব কোন অধিকার এখনো আদায় করা যায় এবং কত সময় বাকি।", pick: "কোন বিষয়ে সাহায্য চান?", pickLead: "একটি বিষয় বেছে নিন, তারপর তিনটি ঘর পূরণ করুন: ঘটনা, দাবি ও কাগজপত্র।", flags: "সৌদি আরব ও বাংলাদেশের পতাকা" },
   check: {
     issues: "সৌদিতে আপনার কী আটকে আছে?", exitDate: "সৌদি ছাড়ার তারিখ (ফাইনাল এক্সিট)", bank: "সৌদি ব্যাংকে টাকা আছে",
     stopped: "কোম্পানি বেতন দেওয়া বন্ধ করেছে বা বন্ধ হয়ে গেছে", empty: "অন্তত একটি সমস্যা বেছে নিন।",
@@ -292,7 +292,7 @@ const ar: Msgs = {
     groups: { cases: "القضايا والمحاكم", money: "الأموال والممتلكات", services: "المعاملات والخدمات" },
     cta: "ابدأ قضيتك",
     checkTitle: "افحص حالتك مجاناً",
-    checkLead: "أجب عن 3 أسئلة، ونخبرك بما يمكن استرداده وكم بقي من الوقت.", pick: "بماذا نساعدك؟", pickLead: "اختر نوع القضية، ثم عبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات." },
+    checkLead: "أجب عن 3 أسئلة، ونخبرك بما يمكن استرداده وكم بقي من الوقت.", pick: "بماذا نساعدك؟", pickLead: "اختر نوع القضية، ثم عبّئ الخانات الثلاث: الوقائع، والطلبات، والمستندات.", flags: "علم السعودية وعلم بنغلاديش" },
   check: {
     issues: "ما الذي بقي لك في السعودية؟", exitDate: "تاريخ الخروج النهائي", bank: "لدي رصيد في بنك سعودي",
     stopped: "الشركة توقفت عن دفع الرواتب أو أغلقت", empty: "اختر مشكلة واحدة على الأقل.",
@@ -460,7 +460,7 @@ const en: Msgs = {
     groups: { cases: "Cases and courts", money: "Money and property", services: "Paperwork and services" },
     cta: "Start your case",
     checkTitle: "Check your situation for free",
-    checkLead: "Answer 3 questions. We tell you what you can still recover and how much time is left.", pick: "What do you need help with?", pickLead: "Pick a type of case, then fill in the three boxes: the facts, your requests and the documents." },
+    checkLead: "Answer 3 questions. We tell you what you can still recover and how much time is left.", pick: "What do you need help with?", pickLead: "Pick a type of case, then fill in the three boxes: the facts, your requests and the documents.", flags: "Flags of Saudi Arabia and Bangladesh" },
   check: {
     issues: "What did you leave behind in Saudi Arabia?", exitDate: "Final exit date", bank: "I have money in a Saudi bank",
     stopped: "The company stopped paying salaries or closed down", empty: "Pick at least one issue.",
