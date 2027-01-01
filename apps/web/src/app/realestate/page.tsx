@@ -5,6 +5,7 @@ import { currentUser } from "@/lib/session";
 import { directUploads } from "@/lib/storage";
 import { CaseStarter } from "@/components/CaseStarter";
 import { RealEstateMap } from "@/components/RealEstateMap";
+import { OptionNav } from "@/components/OptionNav";
 
 export async function generateMetadata() {
   const { locale } = await getT();
@@ -33,6 +34,7 @@ export default async function RealEstate() {
           <CaseStarter locale={locale} direct={directUploads()} loggedIn={!!user} only="realestate" />
         </section>
       )}
+      <OptionNav type="realestate" locale={locale} />
     </div>
   );
 }

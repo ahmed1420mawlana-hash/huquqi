@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation";
 export function VisitBeacon() {
   const pathname = usePathname();
   useEffect(() => {
-    fetch("/api/visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: pathname }), keepalive: true }).catch(() => {});
+    // The first page seen in this tab is a new visit.
+    let entry = false;
+    try { entry = !sessionStorage.getItem("hq_visit"); sessionStorage.setItem("hq_visit", "1"); } catch {}
+    fetch("/api/visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: pathname, entry }), keepalive: true }).catch(() => {});
   }, [pathname]);
   return null;
 }
