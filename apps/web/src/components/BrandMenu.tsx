@@ -39,7 +39,10 @@ export function BrandMenu({ locale }: { locale: Locale }) {
   return (
     <div className="brand-menu" ref={ref}>
       <button type="button" className="brand" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
-        <span className="mark" aria-hidden="true" lang="ar" style={{ fontFamily: "var(--f-ar)" }}>أ</span>
+        <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <path className="hull" d="M4 42C20 58 35 64 50 64C70 64 87 50 95 18C100 62 78 88 49 88C26 88 10 70 4 42Z" />
+          <circle className="load" cx="49" cy="36" r="18" />
+        </svg>
         <span>{t.brand}</span>
         <span className="caret" aria-hidden="true">▾</span>
       </button>
