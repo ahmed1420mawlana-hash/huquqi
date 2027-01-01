@@ -157,7 +157,8 @@ model ContactMessage {
 /// Photos and videos an admin adds to the bottom of the home page.
 model MediaItem {
   id         String   @id @default(cuid())
-  kind       String // image | video
+  kind       String // image | video | facebook
+  link       String? // facebook only: the public video link, shown in Facebook's embedded player
   mime       String
   size       Int
   storageKey String // "blob:<pathname>" or a path inside UPLOAD_DIR

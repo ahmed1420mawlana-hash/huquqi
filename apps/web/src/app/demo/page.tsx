@@ -20,7 +20,7 @@ export default async function DemoGate({ searchParams }: { searchParams: Promise
   const { wrong } = await searchParams;
   return (
     <div className="wrap stack" style={{ maxWidth: 420 }}>
-      <h1 className="page-title">Huquqi · حقوقي · হুকুকি</h1>
+      <h1 className="page-title">প্রবাসী আমানত · أمانة المغترب · Probashi Amanot</h1>
       <p className="muted" style={{ margin: 0 }}>
         نسخة تجريبية · Demo version · ডেমো সংস্করণ
       </p>

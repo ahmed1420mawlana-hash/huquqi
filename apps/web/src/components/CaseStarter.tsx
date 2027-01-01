@@ -3,7 +3,7 @@ import { CaseIcon } from "./CaseIcon";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
-  CASE_TYPES, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
+  CASE_GROUPS, CASE_TYPES, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
 } from "@huquqi/core";
 import { ACCEPT } from "@/lib/documents";
 import { uploadFiles } from "@/lib/upload-client";
@@ -81,8 +81,12 @@ export function CaseStarter({
   }
 
   return (
+    <div className="starter-groups">
+    {CASE_GROUPS.map((g) => (
+    <section key={g.key} className="starter-group" aria-labelledby={`grp-${g.key}`}>
+    <h3 id={`grp-${g.key}`}>{t.home.groups[g.key]}</h3>
     <ul className="starter">
-      {CASE_TYPES.map((type) => {
+      {g.types.map((type) => {
         const isOpen = open === type;
         const d = draft?.type === type ? draft : null;
         return (
@@ -136,6 +140,9 @@ export function CaseStarter({
         );
       })}
     </ul>
+    </section>
+    ))}
+    </div>
   );
 }
 

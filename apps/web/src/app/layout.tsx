@@ -9,7 +9,7 @@ import { logout, setLocale } from "./actions";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Huquqi · حقوقي · হুকুকি",
+  title: "প্রবাসী আমানত · أمانة المغترب · Probashi Amanot",
   description: "Your cases and money in Saudi Arabia, followed wherever you are, with a licensed Saudi lawyer.",
 };
 
