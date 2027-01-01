@@ -25,7 +25,7 @@ export const RE_CITIES: readonly ReCity[] = [
   { key: "taif", region: "SA-02", x: 172, y: 345, photo: "1708991872571-c5f7db8ea2da", median: 978, low: 300, high: 2500 },
   { key: "abha", region: "SA-14", x: 227, y: 432, photo: "1655911153461-d511211b6772", median: 1569, low: 500, high: 3500 },
   { key: "tabuk", region: "SA-07", x: 61, y: 120, photo: "1665955385091-7d94b6838268", median: 933, low: 300, high: 2500 },
-  { key: "buraydah", region: "SA-05", x: 268, y: 183, photo: "1780657541971-80112a50862a", median: 716, low: 250, high: 2000 },
+  { key: "buraydah", region: "SA-05", x: 268, y: 183, photo: "1793345564769-7c971aa44759", median: 716, low: 250, high: 2000 },
 ];
 
 /** How much people want to live in each region: 3 = most wanted. */
