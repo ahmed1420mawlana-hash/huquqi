@@ -6,3 +6,4 @@ export * from "./i18n";
 export * from "./profanity";
 export * from "./realestate";
 export * from "./holy";
+export * from "./start";

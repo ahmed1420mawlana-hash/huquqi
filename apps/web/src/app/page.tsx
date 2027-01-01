@@ -11,7 +11,7 @@ import { directUploads } from "@/lib/storage";
 export default async function Home() {
   const { locale, t } = await getT();
   const user = await currentUser();
-  const start = user?.role === "LAWYER" ? "/lawyer" : user?.role === "ADMIN" ? "/admin" : "#start";
+  const start = user?.role === "LAWYER" ? "/lawyer" : user?.role === "ADMIN" ? "/admin" : "/start";
   return (
     <>
       <div className="hero">

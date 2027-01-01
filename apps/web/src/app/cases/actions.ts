@@ -9,7 +9,7 @@ import { nextCaseRef } from "@/lib/ref";
 import { requireUser } from "@/lib/session";
 import { notifyClientActivity } from "@/lib/notify";
 import { blobInfo, saveFile } from "@/lib/storage";
-import { ALLOWED_TYPES, MAX_BLOB_BYTES, MAX_LOCAL_BYTES, cleanFilename, fileType } from "@/lib/documents";
+import { ALLOWED_TYPES, MAX_BLOB_BYTES, MAX_LOCAL_BYTES, cleanFilename, docExt, docType } from "@/lib/documents";
 
 function str(fd: FormData, k: string, max = 2000) {
   return String(fd.get(k) ?? "").trim().slice(0, max);
@@ -35,6 +35,10 @@ export async function createCase(_: FormState, fd: FormData): Promise<FormState>
       requests: text(fd, "requests", 3000) || null,
       employer: text(fd, "employer", 200) || null,
       bankName: str(fd, "bankName", 100) || null,
+      contactName: text(fd, "contactName", 120) || null,
+      nationality: text(fd, "nationality", 60) || null,
+      contactPhone: str(fd, "contactPhone", 30) || null,
+      contactEmail: str(fd, "contactEmail", 200).toLowerCase() || null,
       workerId: user.id,
       awaitingReply: true,
     },
@@ -79,9 +83,9 @@ export async function uploadDocument(caseId: string, _: FormState, fd: FormData)
   if (c.workerId !== user.id && !canWorkOn(user, c)) return { error: "forbidden" };
   const file = fd.get("file");
   if (!(file instanceof File) || file.size === 0) return { error: "required" };
-  const mime = fileType(file.name, file.type);
-  const ext = ALLOWED_TYPES.get(mime);
-  if (!ext || file.size > MAX_LOCAL_BYTES) return { error: "file" };
+  const mime = docType(file.name, file.type);
+  const ext = docExt(file.name, mime);
+  if (file.size > MAX_LOCAL_BYTES) return { error: "file" };
 
   const storageKey = await saveFile(`${c.id}/${randomUUID()}${ext}`, Buffer.from(await file.arrayBuffer()), mime);
   await db.document.create({
@@ -102,8 +106,8 @@ export async function registerDocument(caseId: string, pathname: string, name: s
   if (await db.document.findFirst({ where: { storageKey } })) return {};
   const info = await blobInfo(pathname);
   if (!info) return { error: "file" };
-  const ext = ALLOWED_TYPES.get(info.contentType);
-  if (!ext || info.size > MAX_BLOB_BYTES) return { error: "file" };
+  if (!ALLOWED_TYPES.has(info.contentType) || info.size > MAX_BLOB_BYTES) return { error: "file" };
+  const ext = docExt(name, info.contentType);
   await db.document.create({
     data: { caseId: c.id, uploaderId: user.id, mime: info.contentType, size: info.size, storageKey, filename: cleanFilename(name, ext) },
   });

@@ -152,8 +152,8 @@ export function CaseStarter({
           <span className="hint">{t.cases.box.contracts.docs} {t.cases.formats}</span>
           <input id="files" name="files" type="file" multiple accept={ACCEPT} />
         </label>
-        <fieldset className="f need">
-          <legend className="box-title"><b className="num">{localNum(3, locale)}</b>{c.need}</legend>
+        <div className="f need" role="group" aria-labelledby="need-h">
+          <span className="box-title" id="need-h"><b className="num">{localNum(3, locale)}</b>{c.need}</span>
           <span className="hint">{c.needHint}</span>
           <div className="need-opts">
             {CONTRACT_NEEDS.map((n) => (
@@ -163,7 +163,7 @@ export function CaseStarter({
               </label>
             ))}
           </div>
-        </fieldset>
+        </div>
         {error && <p className="err" role="alert">{error}</p>}
         {progress && (
           <p className="hint num" role="status" style={{ margin: 0 }}>

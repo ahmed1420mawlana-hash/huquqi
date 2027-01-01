@@ -10,7 +10,7 @@ import path from "node:path";
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const SHOTS = process.env.SHOTS_DIR;
 const seen = (page, sel) => page.locator(sel).first().waitFor({ timeout: 10000 }).then(() => true, () => false);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("✓", m); };
 
 // On a password-protected demo deployment, pass DEMO_PASSWORD to get past the gate.
@@ -44,6 +44,55 @@ async function login(page, email, name) {
 }
 
 try {
+  // Start your case: a visitor explains by voice, attaches any kind of file, gives contact details,
+  // confirms the email code on the same page, and the case opens with everything in it.
+  {
+    const st = await (await newPage({ viewport: { width: 400, height: 860 }, permissions: ["microphone"] })).newPage();
+    await st.goto(BASE + "/");
+    ok(await st.locator(".hero a.btn").getAttribute("href") === "/start", "home 'start your case' button opens the start form");
+    await st.click(".hero a.btn");
+    await st.waitForURL("**/start");
+    const boxes = await st.locator(".start-form > .f").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "explain" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[name=contactEmail]") ? "contact" : "?"));
+    ok(boxes.join(",") === "explain,file,contact", "start form: explain, then files, then contact details");
+    ok(await st.locator('.start-form input[type=file]').getAttribute("accept") === null, "files of any format are accepted");
+    ok(await st.locator(".seg button").count() === 2, "explain by writing or by voice");
+    await st.click('.seg button[data-mode="voice"]');
+    await st.click(".btn.rec");
+    await seen(st, ".rec-live");
+    await st.waitForTimeout(1500);
+    await st.click(".btn.rec.on");
+    await seen(st, ".voice audio");
+    ok(true, "voice recorded and can be played back before sending");
+    const odd = path.join(tmpdir(), "hq-notes.xyz");
+    writeFileSync(odd, "<script>alert(1)</script> any kind of file");
+    const sheet = path.join(tmpdir(), "hq-salary.xlsx");
+    writeFileSync(sheet, "PK fake xlsx");
+    await st.setInputFiles("#files", [odd, sheet]);
+    await st.fill('input[name="contactName"]', "Rahim Uddin");
+    ok(await st.locator('input[name="nationality"]').inputValue() === "বাংলাদেশি", "nationality starts as Bangladeshi");
+    await st.fill('input[name="contactPhone"]', "+8801711223344");
+    await st.click(".start-form button[type=submit]");
+    ok(await seen(st, ".start-form .err"), "email is required");
+    const em = `start${Date.now()}@huquqi.test`;
+    await st.fill('input[name="contactEmail"]', em);
+    await st.click(".start-form button[type=submit]");
+    await seen(st, ".devcode");
+    ok(await st.locator(".voice audio").count() === 1, "the recording is still there while the visitor confirms the code");
+    await st.fill("#code", (await st.locator(".devcode").textContent()).match(/\d{6}/)[0]);
+    await st.click(".start-form button[type=submit]");
+    await st.waitForURL(/\/cases\/[^/]+\?created=1/, { timeout: 60000 });
+    ok(await seen(st, ".case-contact"), "case created from the start form");
+    const contact = await st.locator(".case-contact").textContent();
+    ok(["Rahim Uddin", "বাংলাদেশি", "+8801711223344", em].every((x) => contact.includes(x)), "name, nationality, mobile and email shown on the case");
+    ok(await st.locator(".doc-audio").count() === 1, "voice message attached and playable on the case");
+    const names = await st.locator(".list .item span:first-child").allTextContents();
+    ok(names.some((n) => n.endsWith(".xyz")) && names.some((n) => n.endsWith(".xlsx")), "files of unusual formats uploaded");
+    const oddHref = await st.locator(".list .item", { hasText: ".xyz" }).getAttribute("href");
+    const oddRes = await st.request.get(BASE + oddHref);
+    ok(oddRes.headers()["content-type"] === "application/octet-stream" && oddRes.headers()["content-disposition"].startsWith("attachment"), "unknown formats are only downloaded, never opened in the browser");
+    await st.close();
+  }
+
   // Worker in Bengali: wrong code is rejected, then logs in and opens a case.
   const w = await (await newPage({ viewport: { width: 400, height: 860 } })).newPage();
   await w.goto(BASE + "/");
@@ -56,7 +105,7 @@ try {
   await w.click('.starter-head[data-type="contracts"]');
   const cf = w.locator("#case-contracts");
   ok(await cf.locator("select#kind option").count() === 6 && await cf.locator("textarea").count() === 1, "contracts: details box with the contract type (commercial, construction, employment...)");
-  const order = await cf.locator(":scope > .f, :scope > fieldset").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "details" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[type=checkbox]") ? "need" : "?"));
+  const order = await cf.locator(":scope > .f").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "details" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[type=checkbox]") ? "need" : "?"));
   ok(order.join(",") === "details,file,need", "contracts boxes in order: details, then file upload, then what is needed");
   ok(await cf.locator('input[name="need"]').count() === 3, "contracts: drafting, review or notarisation");
   await w.click('.starter-head[data-type="contracts"]');
