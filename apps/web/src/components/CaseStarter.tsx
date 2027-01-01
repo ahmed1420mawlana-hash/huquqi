@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  CASE_GROUPS, CASE_TYPES, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
+  CASE_GROUPS, CASE_TYPES, RE_TEXT, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
 } from "@huquqi/core";
 import { ACCEPT } from "@/lib/documents";
 import { uploadFiles } from "@/lib/upload-client";
@@ -202,29 +202,11 @@ export function TypeInfo({ type, exit, locale }: { type: CaseType; exit: string;
           ))}
         </dl>
         <p className="muted" style={{ fontSize: 13 }}>{t.check.reNote}</p>
-        <details className="holy">
-          <summary>{t.check.holyTitle}</summary>
-          <p className="muted" style={{ fontSize: 14 }}>{t.check.holyLead}</p>
-          {(["makkah", "madinah"] as const).map((city) => (
-            <section key={city}>
-              <h4>{t.check[city]}</h4>
-              {t.check.holy.filter((x) => x.city === city).map((x) => (
-                <figure key={x.text}>
-                  <blockquote lang="ar" dir="rtl">{x.text}</blockquote>
-                  <figcaption>{x.ref}</figcaption>
-                  {x.audio && (
-                    <div className="recite">
-                      <span>{t.check.listen}</span>
-                      <audio controls preload="none" src={x.audio} />
-                    </div>
-                  )}
-                  <p>{x.note}</p>
-                </figure>
-              ))}
-            </section>
-          ))}
-          <p className="muted" style={{ fontSize: 12.5 }}>{t.check.source}</p>
-        </details>
+        <Link href="/realestate/makkah-madinah" className="re-holy-cta">
+          <b>{RE_TEXT[locale].holyCta}</b>
+          <span>{RE_TEXT[locale].holyCtaLead}</span>
+          <span aria-hidden="true" className="arrow">{locale === "ar" ? "←" : "→"}</span>
+        </Link>
       </div>
     );
   }

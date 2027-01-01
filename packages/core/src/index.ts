@@ -5,3 +5,4 @@ export * from "./email";
 export * from "./i18n";
 export * from "./profanity";
 export * from "./realestate";
+export * from "./holy";

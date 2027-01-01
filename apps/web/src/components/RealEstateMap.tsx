@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { RE_CITIES, RE_DEMAND, RE_TEXT, localNum, type Locale, type ReCity } from "@huquqi/core";
+import Link from "next/link";
+import { RE_CITIES, RE_DEMAND, RE_TEXT, RE_ZONES, localNum, type Locale, type ReCity } from "@huquqi/core";
 import { SAUDI_REGIONS } from "./saudi-regions";
 
 // Where each city's name sits next to its dot, so the names around Makkah don't overlap.
@@ -38,6 +39,14 @@ export function RealEstateMap({ locale }: { locale: Locale }) {
             {SAUDI_REGIONS.map((r) => (
               <path key={r.id} d={r.d} className={`lvl${RE_DEMAND[r.id] ?? 1}`} />
             ))}
+            <g className="re-zones" aria-hidden="true">
+              {RE_ZONES.map((z) => (
+                <g key={z.key}>
+                  <circle cx={z.x} cy={z.y} r={15} className="halo" />
+                  <circle cx={z.x} cy={z.y} r={7} className="core" />
+                </g>
+              ))}
+            </g>
             {RE_CITIES.map((c) => {
               const l = LABEL[c.key] ?? { dx: 9, dy: 4, anchor: "start" as const };
               const on = c.key === sel;
@@ -57,6 +66,7 @@ export function RealEstateMap({ locale }: { locale: Locale }) {
             {t.legend.map((x, i) => (
               <span key={x}><i className={`lvl${3 - i}`} />{x}</span>
             ))}
+            <span><i className="zone" />{t.zonesLegend}</span>
           </figcaption>
         </figure>
 
@@ -87,6 +97,22 @@ export function RealEstateMap({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+      <section className="re-zone-list" aria-labelledby="re-zones">
+        <h3 id="re-zones"><i className="zone" aria-hidden="true" />{t.zonesTitle}</h3>
+        <p className="muted" style={{ margin: 0 }}>{t.zonesLead}</p>
+        <dl>
+          {t.zonesList.map((z) => (
+            <div key={z.name}><dt>{z.name}</dt><dd>{z.where}</dd></div>
+          ))}
+        </dl>
+        <p className="re-home">{t.zonesHome}</p>
+        <a href="https://saudiproperties.rega.gov.sa/zones" target="_blank" rel="noopener noreferrer">{t.zonesLink}</a>
+      </section>
+      <Link href="/realestate/makkah-madinah" className="re-holy-cta">
+        <b>{t.holyCta}</b>
+        <span>{t.holyCtaLead}</span>
+        <span aria-hidden="true" className="arrow">{locale === "ar" ? "←" : "→"}</span>
+      </Link>
       <p className="muted" style={{ fontSize: 13, margin: 0 }}>{t.note}</p>
       <p className="muted" style={{ fontSize: 12, margin: 0 }}>{t.source}</p>
     </section>

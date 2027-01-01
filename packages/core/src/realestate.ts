@@ -35,9 +35,24 @@ export const RE_DEMAND: Record<string, 1 | 2 | 3> = {
   "SA-06": 1, "SA-07": 1, "SA-08": 1, "SA-09": 1, "SA-10": 1, "SA-11": 1, "SA-12": 1,
 };
 
+/**
+ * The zones where non-Saudis may own, as the Real Estate General Authority published them in
+ * June 2026 (saudiproperties.rega.gov.sa/zones). Shown as red marks on the national map; the
+ * exact boundaries are on the Authority's own map.
+ */
+export const RE_ZONES: readonly { key: string; x: number; y: number; muslims?: true }[] = [
+  { key: "riyadh", x: 345, y: 233 }, { key: "jeddah", x: 134, y: 330 },
+  { key: "makkah", x: 152, y: 334, muslims: true }, { key: "madinah", x: 146, y: 240, muslims: true },
+  { key: "alula", x: 99, y: 175 }, { key: "neom", x: 22, y: 132 }, { key: "redsea", x: 70, y: 209 },
+  { key: "amaala", x: 48, y: 169 }, { key: "kaec", x: 133, y: 302 }, { key: "jazan", x: 233, y: 477 },
+  { key: "rasalkhair", x: 415, y: 146 },
+];
+
 type ReText = {
   title: string; lead: string; mapTitle: string; mapLead: string;
   legend: [string, string, string]; median: string; range: string; sar: string; tap: string;
+  zonesLegend: string; zonesTitle: string; zonesLead: string; zonesList: { name: string; where: string }[]; zonesHome: string; zonesLink: string;
+  holyCta: string; holyCtaLead: string;
   note: string; source: string; rulesTitle: string; startTitle: string; startLead: string; back: string;
   cities: Record<ReCity["key"], { name: string; about: string }>;
 };
@@ -50,6 +65,21 @@ export const RE_TEXT: Record<Locale, ReText> = {
     mapLead: "রং যত গাঢ়, সেই অঞ্চলে থাকার চাহিদা তত বেশি। শহরে চাপ দিন, দাম আর ছবি দেখুন।",
     legend: ["খুব বেশি চাহিদা", "মাঝারি চাহিদা", "কম চাহিদা"],
     median: "গড় দাম", range: "কম থেকে বেশি", sar: "রিয়াল / বর্গমিটার", tap: "শহর বাছুন",
+    zonesLegend: "বিদেশিরা মালিক হতে পারে এমন এলাকা (লাল)",
+    zonesTitle: "লাল এলাকা: যেখানে প্রবাসীরা সম্পত্তি কিনতে পারে",
+    zonesLead: "রিয়েল এস্টেট কর্তৃপক্ষ জুন ২০২৬-এ এই এলাকাগুলোর তালিকা প্রকাশ করেছে। সাধারণ ইকামাধারী, প্রিমিয়াম ইকামাধারী ও সৌদির বাইরে থাকা মানুষ, সবাই এখানে কিনতে পারে।",
+    zonesList: [
+      { name: "রিয়াদ", where: "কিদ্দিয়া, নতুন মুরাব্বা, কিং আবদুল্লাহ ফাইন্যান্সিয়াল ডিস্ট্রিক্ট, সিদরা, কিং সালমান পার্ক, দিরিয়া গেট, স্পোর্টস ট্র্যাক, নতুন বিমানবন্দর, মেট্রো স্টেশনের আশপাশ" },
+      { name: "জেদ্দা", where: "জেদ্দা ডাউনটাউন ও ৫৫টি উন্নয়ন এলাকা" },
+      { name: "মক্কা ও মদিনা", where: "হারামের আশপাশের নির্দিষ্ট এলাকা, শুধু মুসলিমদের জন্য" },
+      { name: "আলউলা", where: "১৭টি এলাকা" },
+      { name: "বড় প্রকল্প", where: "নিওম, রেড সি, আমালা" },
+      { name: "অর্থনৈতিক এলাকা", where: "কিং আবদুল্লাহ ইকোনমিক সিটি (রাবিগ), জাজান, রাস আল-খাইর" },
+    ],
+    zonesHome: "সাধারণ ইকামাধারী লাল এলাকার বাইরেও নিজের থাকার জন্য একটি বাড়ি কিনতে পারেন, তবে মক্কা ও মদিনায় নয়।",
+    zonesLink: "সঠিক সীমানা দেখুন (সরকারি মানচিত্র)",
+    holyCta: "মক্কা ও মদিনায় সম্পত্তি",
+    holyCtaLead: "কোথায় কেনা যায়, দাম কত, কার সাথে যোগাযোগ করবেন, আর পুরোনো দিনের ছবি।",
     note: "দামগুলো আনুমানিক, এলাকা ও সম্পত্তির ধরন অনুযায়ী বদলায়। কেনার আগে উকিল আসল দাম ও দলিল যাচাই করবেন।",
     source: "গড় দামের উৎস: রাগদান বাজার সূচক (বিচার মন্ত্রণালয় ও রিয়েল এস্টেট কর্তৃপক্ষের তথ্য, ২০২৬ সালের তৃতীয় প্রান্তিক পর্যন্ত)। ছবি: Unsplash।",
     rulesTitle: "বিদেশিদের মালিকানার নিয়ম",
@@ -75,6 +105,21 @@ export const RE_TEXT: Record<Locale, ReText> = {
     mapLead: "كلما كان اللون أغمق كانت الرغبة في السكن بالمنطقة أكبر. اضغط على المدينة لترى السعر والصورة.",
     legend: ["رغبة عالية", "رغبة متوسطة", "رغبة أقل"],
     median: "متوسط السعر", range: "من الأدنى إلى الأعلى", sar: "ريال للمتر", tap: "اختر مدينة",
+    zonesLegend: "النطاقات المسموح فيها تملك غير السعوديين (بالأحمر)",
+    zonesTitle: "النطاقات الحمراء: حيث يتملك المقيم",
+    zonesLead: "نشرتها الهيئة العامة للعقار في يونيو 2026. يتملك فيها المقيم إقامة عادية، وحامل الإقامة المميزة، وغير المقيم.",
+    zonesList: [
+      { name: "الرياض", where: "القدية، والمربع الجديد، ومركز الملك عبدالله المالي، وسدرة، وحديقة الملك سلمان، وبوابة الدرعية، والمسار الرياضي، ومطار الملك سلمان الدولي، ومحيط محطات المترو" },
+      { name: "جدة", where: "وسط جدة، و55 نطاقاً تطويرياً" },
+      { name: "مكة والمدينة", where: "نطاقات محددة حول الحرمين، للمسلمين فقط" },
+      { name: "العلا", where: "17 نطاقاً" },
+      { name: "المشاريع الكبرى", where: "نيوم، والبحر الأحمر، وأمالا" },
+      { name: "المناطق الاقتصادية", where: "مدينة الملك عبدالله الاقتصادية (رابغ)، وجازان، ورأس الخير" },
+    ],
+    zonesHome: "يحق للمقيم إقامة عادية أيضاً تملك منزل واحد لسكنه خارج هذه النطاقات، عدا مكة المكرمة والمدينة المنورة.",
+    zonesLink: "الحدود الدقيقة في الخريطة الرسمية",
+    holyCta: "التملك في مكة المكرمة والمدينة المنورة",
+    holyCtaLead: "أين يُسمح بالتملك، وأسعار الشقق، والجهات التي تتواصل معها، وصور أثرية.",
     note: "الأسعار تقريبية، وتختلف بحسب الحي ونوع العقار. يتحقق المحامي من السعر الحقيقي والصك قبل الشراء.",
     source: "مصدر متوسط الأسعار: مؤشر رغدان للسوق العقاري (من بيانات وزارة العدل والهيئة العامة للعقار حتى الربع الثالث 2026). الصور: Unsplash.",
     rulesTitle: "ضوابط تملك غير السعوديين",
@@ -100,6 +145,21 @@ export const RE_TEXT: Record<Locale, ReText> = {
     mapLead: "The darker the colour, the more people want to live in that region. Tap a city to see its prices and a photo.",
     legend: ["Most wanted", "Wanted", "Less wanted"],
     median: "Median price", range: "Lowest to highest", sar: "SAR per m²", tap: "Pick a city",
+    zonesLegend: "Zones where non-Saudis may own (red)",
+    zonesTitle: "The red zones: where residents can buy",
+    zonesLead: "Published by the Real Estate General Authority in June 2026. Ordinary residents, Premium Residency holders and non-residents can all buy here.",
+    zonesList: [
+      { name: "Riyadh", where: "Qiddiya, New Murabba, KAFD, Sedra, King Salman Park, Diriyah Gate, the Sports Boulevard, King Salman International Airport, and around metro stations" },
+      { name: "Jeddah", where: "Downtown Jeddah and 55 development zones" },
+      { name: "Makkah & Madinah", where: "Set zones around the two Holy Mosques, for Muslims only" },
+      { name: "AlUla", where: "17 zones" },
+      { name: "Giga-projects", where: "NEOM, the Red Sea project, AMAALA" },
+      { name: "Economic zones", where: "King Abdullah Economic City (Rabigh), Jazan, Ras Al-Khair" },
+    ],
+    zonesHome: "An ordinary resident may also own one home to live in outside these zones, except in Makkah and Madinah.",
+    zonesLink: "Exact boundaries on the official map",
+    holyCta: "Owning in Makkah & Madinah",
+    holyCtaLead: "Where you may own, apartment prices, who to contact, and historic photos.",
     note: "Prices are approximate and change by district and property type. A lawyer checks the real price and the title deed before you buy.",
     source: "Median prices: Raghdan real-estate market index (Ministry of Justice and Real Estate General Authority records, up to Q3 2026). Photos: Unsplash.",
     rulesTitle: "Rules for non-Saudi owners",

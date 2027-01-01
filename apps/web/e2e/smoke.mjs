@@ -56,7 +56,7 @@ try {
   await w.click('.starter-head[data-type="realestate"]');
   await w.waitForURL("**/realestate");
   ok(await w.locator(".re-svg path").count() === 13, "property page shows the Saudi map with its 13 regions");
-  ok(await w.locator(".re-svg path.lvl3").count() === 3 && await w.locator(".re-legend span").count() === 3, "regions are shaded by how much people want to live there, with a legend");
+  ok(await w.locator(".re-svg path.lvl3").count() === 3 && await w.locator(".re-legend span").count() === 4, "regions are shaded by how much people want to live there, with a legend");
   ok(await w.locator(".re-city").count() === 9 && await w.locator(".re-chips button").count() === 9, "nine cities on the map and as buttons");
   ok((await w.locator(".re-card h3").textContent()) === "রিয়াদ" && (await w.locator(".re-price dd").first().textContent()).includes("৩,২৮১"), "Riyadh is picked first with its median price in Bengali digits");
   await w.click('[data-city="makkah"] circle.hit');
@@ -65,9 +65,20 @@ try {
   ok(await w.locator("#case-realestate .res.realestate .rules > div").count() === 6, "property page shows ownership rules before the boxes");
   ok(await w.locator("#case-realestate textarea, #case-realestate input[type=file]").count() === 3, "property page has the three boxes");
   ok(!(await w.locator("#case-realestate .box3 .hint, #case-realestate .hint").allTextContents()).join(" ").match(/বেতন|ব্যাংক স্টেটমেন্ট/), "property boxes have their own hints, not salary or bank ones");
-  await w.click("#case-realestate details.holy summary");
-  ok(await w.locator("#case-realestate details.holy figure").count() === 6 && (await w.locator("#case-realestate details.holy blockquote").first().textContent()).includes("الْبَلَدَ آمِنًا"), "Makkah and Madinah section shows the verse and hadiths");
-  ok((await w.locator("#case-realestate details.holy audio").first().getAttribute("src")).endsWith("Abdurrahmaan_As-Sudais_192kbps/014035.mp3"), "verse plays in Al-Sudais's voice");
+  ok(await w.locator(".re-zones .core").count() === 11 && await w.locator(".re-legend i.zone").count() === 1, "red marks show the zones where non-Saudis may own");
+  ok((await w.locator(".re-zone-list").first().textContent()).includes("নিওম") && (await w.locator(".re-home").textContent()).includes("মক্কা"), "zone list and the one-home rule for ordinary residents");
+  ok(await w.locator("#case-realestate details.holy").count() === 0, "Makkah and Madinah is no longer a dropdown");
+  await w.click("#case-realestate a.re-holy-cta");
+  await w.waitForURL("**/realestate/makkah-madinah");
+  ok(await w.locator(".holy-who li").count() === 4 && await w.locator(".holy-who li.no").count() === 1, "who may own in Makkah and Madinah, ordinary and premium residents included");
+  ok(await w.locator('.holy-city[data-city="makkah"] .holy-zones li').count() === 10 && await w.locator('.holy-city[data-city="madinah"] .holy-zones li').count() === 9, "zones listed for each city");
+  await w.waitForSelector(".holy-map.leaflet-container");
+  ok(await w.locator(".holy-map path.leaflet-interactive").count() >= 2, "each city map draws the red zone circle");
+  ok((await w.locator('.holy-city[data-city="makkah"] .holy-price').textContent()).includes("৩,৬৫০"), "Makkah apartment price per metre");
+  ok(await w.locator(".holy-contacts li").count() === 9 && !(await w.locator(".holy-contacts").textContent()).match(/\+?9665\d{8}|05\d{8}/), "contacts are names only, with no phone numbers");
+  ok(await w.locator(".holy-virtues figure").count() === 6 && (await w.locator(".holy-virtues blockquote").first().textContent()).includes("الْبَلَدَ آمِنًا"), "Makkah and Madinah virtues show the verse and hadiths");
+  ok((await w.locator(".holy-virtues audio").first().getAttribute("src")).endsWith("Abdurrahmaan_As-Sudais_192kbps/014035.mp3"), "verse plays in Al-Sudais's voice");
+  ok(await w.locator(".holy-photos img").count() === 11 && (await w.locator(".holy-photos img").first().getAttribute("src")).startsWith("https://upload.wikimedia.org/"), "historic photos fill the end of the page");
   await w.goto(BASE + "/");
   for (const k of ["accident", "property"]) ok(await w.locator(`.starter-head[data-type="${k}"]`).count() === 0, `no ${k} option`);
   ok(await w.locator('.starter-head[data-type="translation"]').textContent().then((x) => x.includes("সত্যায়ন")), "translation option includes attestation");
@@ -93,7 +104,7 @@ try {
   await w.fill("#c-body", complaint);
   await w.click("form:has(#c-body) button.btn");
   ok(await seen(w, ".okmsg"), "complaint sent");
-  for (const p of ["/contact", "/partners", "/about", "/how", "/faq", "/join", "/join/provider", "/privacy", "/realestate"]) {
+  for (const p of ["/contact", "/partners", "/about", "/how", "/faq", "/join", "/join/provider", "/privacy", "/realestate", "/realestate/makkah-madinah"]) {
     ok((await w.goto(BASE + p)).status() === 200 && (await w.locator("h1").count()) === 1, `${p} page loads`);
   }
 
