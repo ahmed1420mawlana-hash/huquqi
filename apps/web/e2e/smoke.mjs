@@ -174,7 +174,7 @@ try {
   ok(await w.locator(".starter-group").count() === 3, "home options are in three groups");
   // The platform name opens the site menu; the contact and feedback forms reach the admin.
   await w.click("button.brand");
-  ok(await w.locator("#site-menu a").count() === 9, "brand menu lists contact, feedback, partners, about and more");
+  ok(await w.locator("#site-menu a").count() === 10, "brand menu lists contact, feedback, partners, about and more");
   ok(await w.locator("#site-menu ul").count() === 3, "site menu is in three groups");
   await w.click('#site-menu a[href="/feedback"]');
   await w.waitForURL("**/feedback");
@@ -186,7 +186,7 @@ try {
   await w.fill("#c-body", complaint);
   await w.click("form:has(#c-body) button.btn");
   ok(await seen(w, ".okmsg"), "complaint sent");
-  for (const p of ["/contact", "/partners", "/about", "/how", "/faq", "/join", "/join/provider", "/privacy", "/realestate", "/realestate/makkah-madinah"]) {
+  for (const p of ["/contact", "/partners", "/about", "/how", "/faq", "/join", "/join/provider", "/privacy", "/terms", "/realestate", "/realestate/makkah-madinah"]) {
     ok((await w.goto(BASE + p)).status() === 200 && (await w.locator("h1").count()) === 1, `${p} page loads`);
   }
 
@@ -214,6 +214,9 @@ try {
   await openOption(v, "bank");
   ok(await v.locator("#case-bank textarea, #case-bank input[type=file]").count() === 3, "option opens three boxes: facts, requests, documents");
   ok(await v.locator("#case-bank #description").inputValue() === "", "boxes start empty");
+  ok(await v.locator(".agree a[href=\"/terms\"]").count() === 1, "the form links to the terms of use");
+  await v.goto(BASE + "/terms");
+  ok(await v.locator(".terms h2").count() === 12, "terms of use page has its twelve sections");
   await v.close();
 
   await w.goto(BASE + "/cases/new");
@@ -383,6 +386,21 @@ try {
   ok(await seen(a, "#fb-video .okmsg"), "admin adds a Facebook video by its link");
   await anonHome.reload();
   ok(await anonHome.locator('.gallery iframe.fb-video[src*="1234567890"]').count() === 1, "the added Facebook video shows on the home page");
+  // Test data cleanup: the admin sees what was entered while trying the site and picks what goes.
+  await a.goto(BASE + "/admin/cleanup");
+  const fbRow = a.locator(`.clean-row:has-text("FB ${cap}") input`);
+  ok(await fbRow.count() === 1 && await a.locator('input[name="cases"]').count() > 0, "cleanup lists test cases and the test gallery items");
+  ok(await a.locator('.clean-row:has-text("admin@huquqi.test")').count() === 0, "admins are never listed for deletion");
+  for (const box of await a.locator('.clean-group input[type=checkbox]').all()) await box.uncheck();
+  await fbRow.check();
+  await a.click(".btn.danger");
+  ok(await a.locator(".clean-row.confirm input:invalid").count() === 1 && await a.locator(".okmsg").count() === 0, "nothing is deleted without ticking the confirmation");
+  await a.check('input[name="confirm"]');
+  await a.click(".btn.danger");
+  await a.locator(".okmsg").waitFor();
+  ok(await a.locator(`.clean-row:has-text("FB ${cap}")`).count() === 0 && await a.locator('input[name="cases"]').count() > 0, "only the ticked item was deleted");
+  await anonHome.reload();
+  ok(await anonHome.locator('.gallery iframe.fb-video[src*="1234567890"]').count() === 0, "the deleted video is gone from the home page");
   await a.goto(BASE + "/admin");
   ok(await a.locator("table").first().isVisible(), "admin dashboard loads");
   const digits = (x) => x.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g, "");
@@ -412,7 +430,7 @@ try {
 
   // Admin: clients and their cases.
   await a.goto(BASE + "/admin/clients?q=" + ref);
-  ok(await a.locator(".admin-nav a").count() === 5, "admin tabs: dashboard, inbox, clients, lawyer applications, article of the day");
+  ok(await a.locator(".admin-nav a").count() === 6, "admin tabs: dashboard, inbox, clients, lawyer applications, article of the day, test data");
   await a.click(".clients-table tbody a");
   await a.waitForURL(/\/admin\/clients\/[^/?]+$/);
   ok(await seen(a, `.list >> text=${ref}`), "client page lists their cases");

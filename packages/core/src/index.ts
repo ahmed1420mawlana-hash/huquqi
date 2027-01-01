@@ -7,3 +7,5 @@ export * from "./profanity";
 export * from "./realestate";
 export * from "./holy";
 export * from "./start";
+export * from "./cleanup";
+export * from "./terms";

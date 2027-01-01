@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrandMenu } from "@/components/BrandMenu";
+import { BrandMenu, type MenuGroup } from "@/components/BrandMenu";
 import { VisitBeacon } from "@/components/VisitBeacon";
-import { dir, LOCALES } from "@huquqi/core";
+import { dir, LOCALES, TERMS_TEXT } from "@huquqi/core";
 import { getT } from "@/lib/locale";
 import { currentUser } from "@/lib/session";
 import { logout, setLocale } from "./actions";
@@ -17,6 +17,22 @@ const LANG_LABEL = { bn: "বাংলা", ar: "العربية", en: "English" 
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { locale, t } = await getT();
+  const menu: MenuGroup[] = [
+    [
+      { href: "/", label: t.nav.home },
+      { href: "/about", label: t.info.about },
+      { href: "/how", label: t.info.how },
+      { href: "/partners", label: t.info.partners },
+    ],
+    [
+      { href: "/faq", label: t.info.faq },
+      { href: "/contact", label: t.info.contact },
+      { href: "/feedback", label: t.info.feedback },
+      { href: "/privacy", label: t.info.privacy },
+      { href: "/terms", label: TERMS_TEXT[locale].title },
+    ],
+    [{ href: "/join", label: t.info.join }],
+  ].map((links, i) => ({ title: t.info.menuGroups[i], links }));
   const user = await currentUser();
   return (
     <html lang={locale} dir={dir(locale)}>
@@ -32,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <header className="top">
           <div className="wrap">
-            <BrandMenu locale={locale} />
+            <BrandMenu brand={t.brand} label={t.info.menu} groups={menu} />
             <nav className="nav" aria-label="Main">
               {user?.role === "WORKER" && <Link href="/cases">{t.nav.myCases}</Link>}
               {user?.role === "LAWYER" && <Link href="/lawyer">{t.nav.lawyer}</Link>}

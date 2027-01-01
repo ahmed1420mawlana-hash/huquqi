@@ -133,7 +133,7 @@ details.more summary{cursor:pointer;font-weight:600;font-size:14.5px}
 .star-input input{position:absolute;opacity:0;width:1px;height:1px}
 .star-input .on{color:#E0A100}
 .star-input input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;min-width:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;inset-inline-start:0}
 .reviews{margin-bottom:24px}
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:0}
 @media (max-width:860px){.review-grid{grid-template-columns:1fr 1fr}}
@@ -329,7 +329,7 @@ a.starter-head{color:inherit;text-decoration:none}
 .holy-photos figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .holy-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#d9cbb3;filter:sepia(.15)}
 .holy-photos figcaption{display:grid;gap:2px;padding:8px 12px 10px;font-size:14px}
-.holy-photos figcaption a{font-size:11.5px;color:var(--muted)}
+.holy-photos figcaption a{font-size:12.5px;color:var(--muted)}
 .res.realestate .re-holy-cta{margin-top:10px}
 .need-opts{display:flex;flex-wrap:wrap;gap:8px}
 .need-opt{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-weight:600}
@@ -372,3 +372,14 @@ div.f{display:grid;gap:6px;font-size:14.5px;min-width:0}
 @media (max-width:480px){.option-nav b{font-size:13.5px}}
 .visit-count{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;width:fit-content;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.88);color:#0b3a5b;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .visit-count b{font-size:15.5px}
+.clean-group{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;display:grid;gap:6px}
+.clean-group legend{font-weight:700;padding:0 6px}
+.clean-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.clean-row input{margin-top:4px;flex:none}
+.clean-row.confirm{background:#fff4f4;border-radius:10px;padding:10px 12px}
+.btn.danger{background:#c62828}
+.btn.danger:hover{background:#a51f1f}
+.terms h2{font-size:18px;margin:0}
+.terms ul{margin:0;padding-inline-start:22px;display:grid;gap:4px}
+.agree{font-size:13px;margin:0}
+.agree a{text-decoration:underline}

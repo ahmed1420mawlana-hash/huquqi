@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { messages, type Locale } from "@huquqi/core";
+
+// Labels come from the server, so the translations are not sent to the browser.
+export type MenuGroup = { title: string; links: { href: string; label: string }[] };
 
 /** Clicking the platform name opens a panel with the site's information pages. */
-export function BrandMenu({ locale }: { locale: Locale }) {
-  const t = messages[locale];
+export function BrandMenu({ brand, label, groups }: { brand: string; label: string; groups: MenuGroup[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
@@ -21,21 +22,6 @@ export function BrandMenu({ locale }: { locale: Locale }) {
     return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
   }, [open]);
 
-  const groups: { href: string; label: string }[][] = [
-    [
-      { href: "/", label: t.nav.home },
-      { href: "/about", label: t.info.about },
-      { href: "/how", label: t.info.how },
-      { href: "/partners", label: t.info.partners },
-    ],
-    [
-      { href: "/faq", label: t.info.faq },
-      { href: "/contact", label: t.info.contact },
-      { href: "/feedback", label: t.info.feedback },
-      { href: "/privacy", label: t.info.privacy },
-    ],
-    [{ href: "/join", label: t.info.join }],
-  ];
   return (
     <div className="brand-menu" ref={ref}>
       <button type="button" className="brand" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
@@ -44,15 +30,15 @@ export function BrandMenu({ locale }: { locale: Locale }) {
           <path className="strings" d="M14 31.5L4.5 61.5M14 31.5L23.5 61.5M86 31.5L76.5 61.5M86 31.5L95.5 61.5" />
           <path className="pans" d="M1.5 61H26.5A12.5 12.5 0 0 1 1.5 61ZM73.5 61H98.5A12.5 12.5 0 0 1 73.5 61Z" />
         </svg>
-        <span>{t.brand}</span>
+        <span>{brand}</span>
         <span className="caret" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <nav id="site-menu" className="site-menu" aria-label={t.info.menu}>
+        <nav id="site-menu" className="site-menu" aria-label={label}>
           {groups.map((g, i) => (
-            <ul key={i} aria-label={t.info.menuGroups[i]}>
-              {g.length > 1 && <li className="menu-head" aria-hidden="true">{t.info.menuGroups[i]}</li>}
-              {g.map((l) => (
+            <ul key={i} aria-label={g.title}>
+              {g.links.length > 1 && <li className="menu-head" aria-hidden="true">{g.title}</li>}
+              {g.links.map((l) => (
                 <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link></li>
               ))}
             </ul>

@@ -3,11 +3,10 @@ import { getT } from "@/lib/locale";
 import { currentUser } from "@/lib/session";
 import { Reviews } from "@/components/Reviews";
 import { Gallery } from "@/components/Gallery";
-import { CaseStarter } from "@/components/CaseStarter";
+import { OptionList } from "@/components/OptionList";
 import { DailyArticle } from "@/components/DailyArticle";
 import { HeroFlags } from "@/components/HeroFlags";
 import { HeroPhotos } from "@/components/HeroPhotos";
-import { directUploads } from "@/lib/storage";
 import { visitCount } from "@/lib/visits";
 import { localNum } from "@huquqi/core";
 
@@ -37,7 +36,7 @@ export default async function Home() {
                 <h2>{t.home.pick}</h2>
                 <p className="muted" style={{ margin: "4px 0 0", fontSize: 14 }}>{t.home.pickLead}</p>
               </div>
-              <CaseStarter locale={locale} direct={directUploads()} loggedIn={!!user} />
+              <OptionList locale={locale} />
             </div>
           )}
         </div>

@@ -1,0 +1,62 @@
+import type { Locale } from "./i18n";
+
+/** Terms of use. A draft for the platform's lawyer to review; the Arabic text governs. */
+export const TERMS_TEXT: Record<Locale, { title: string; updated: string; agree: string; sections: { h: string; p: string[] }[] }> = {
+  bn: {
+    title: "ব্যবহারের শর্তাবলি",
+    updated: "সর্বশেষ হালনাগাদ: জানুয়ারি ২০২৭",
+    agree: "জমা দিলে আপনি আমাদের ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতিতে রাজি হচ্ছেন।",
+    sections: [
+      { h: "১. আমরা কারা", p: ["প্রবাসী আমানত একটি অনলাইন প্ল্যাটফর্ম। আমরা সৌদিতে থাকা ও সৌদি থেকে ফেরা বাংলাদেশি প্রবাসীদের সৌদি আরবের লাইসেন্সপ্রাপ্ত উকিল, আইন পরামর্শক ও অভিজ্ঞ সেবাদাতাদের সাথে যুক্ত করি।", "আমরা নিজেরা উকিলের অফিস বা সরকারি সংস্থা নই।"] },
+      { h: "২. সাইটের তথ্য", p: ["সাইটে আইন, সময়সীমা, দাম ও এলাকা নিয়ে যা লেখা আছে তা সাধারণ জানার জন্য। এটি আপনার মামলার জন্য আইনি পরামর্শ নয়।", "আইন ও দাম বদলায়। সিদ্ধান্ত নেওয়ার আগে সরকারি সূত্র বা আপনার উকিলের কাছে যাচাই করুন।"] },
+      { h: "৩. আপনার অ্যাকাউন্ট", p: ["নিজের সঠিক ইমেইল ও সঠিক তথ্য দিন।", "লগইনের কোড কাউকে দেবেন না। আপনার অ্যাকাউন্ট থেকে যা করা হয় তার দায় আপনার।"] },
+      { h: "৪. আপনার আবেদন", p: ["আবেদন জমা দেওয়া মানে এই নয় যে মামলা নেওয়া হয়েছে বা ফল নিশ্চিত।", "আমরা সাধারণত ৩ দিনের মধ্যে, আর সর্বোচ্চ ১০ দিনের মধ্যে উত্তর দিই।"] },
+      { h: "৫. উকিল ও ফি", p: ["কাজ শুরুর আগে উকিল বা সেবাদাতা আপনাকে ফি জানাবেন। আপনি রাজি না হওয়া পর্যন্ত কোনো কিছু দিতে বাধ্য নন।", "লিখিত চুক্তি ছাড়া কাউকে টাকা দেবেন না।", "উকিল তার কাজের জন্য নিজে দায়ী, সৌদি আইন অনুযায়ী।"] },
+      { h: "৬. কাগজপত্র", p: ["শুধু সেই কাগজ দিন যা দেওয়ার অধিকার আপনার আছে।", "আপনার কাগজ শুধু আপনার মামলার কাজে ব্যবহার হয়। বিস্তারিত গোপনীয়তা নীতিতে।"] },
+      { h: "৭. যা করা যাবে না", p: ["মিথ্যা তথ্য বা জাল কাগজ দেওয়া।", "কাউকে গালি, হুমকি বা হয়রানি করা।", "সৌদি আইনের বিরুদ্ধে কোনো কাজে সাইট ব্যবহার করা।"] },
+      { h: "৮. মূল্যায়ন", p: ["মূল্যায়ন প্রকাশের আগে আমরা দেখে নিই। অপমানজনক বা মিথ্যা মূল্যায়ন প্রকাশ না করার অধিকার আমাদের আছে।"] },
+      { h: "৯. দায়ের সীমা", p: ["আমরা কোনো মামলার ফলের নিশ্চয়তা দিই না।", "আদালত, সরকারি দপ্তর বা নিয়োগকর্তার সিদ্ধান্তের দায় আমাদের নয়।"] },
+      { h: "১০. প্রযোজ্য আইন", p: ["এই শর্তাবলি সৌদি আরবের আইন অনুযায়ী চলবে। কোনো বিরোধ হলে সৌদি আরবের উপযুক্ত আদালত বা সংস্থা বিচার করবে।", "অনুবাদে পার্থক্য হলে আরবি লেখাটি গ্রহণযোগ্য।"] },
+      { h: "১১. পরিবর্তন", p: ["আমরা শর্তাবলি বদলাতে পারি। বদলালে এই পাতায় তারিখ হালনাগাদ হবে।"] },
+      { h: "১২. যোগাযোগ", p: ["প্রশ্ন থাকলে ‘যোগাযোগ করুন’ পাতা থেকে আমাদের লিখুন।"] },
+    ],
+  },
+  ar: {
+    title: "شروط الاستخدام",
+    updated: "آخر تحديث: يناير 2027",
+    agree: "بإرسالك توافق على شروط الاستخدام وسياسة الخصوصية.",
+    sections: [
+      { h: "1. من نحن", p: ["أمانة المغترب منصة إلكترونية تربط المغتربين البنغاليين في السعودية والعائدين منها بمحامين مرخّصين ومستشارين قانونيين ومقدّمي خدمات من أصحاب الخبرة في المملكة العربية السعودية.", "المنصة ليست مكتب محاماة ولا جهة حكومية."] },
+      { h: "2. المعلومات في الموقع", p: ["ما في الموقع عن الأنظمة والمهل والأسعار والنطاقات هو للتوعية العامة، وليس استشارة قانونية في قضيتك.", "الأنظمة والأسعار تتغير، فتحقّق من المصدر الرسمي أو من محاميك قبل أي قرار."] },
+      { h: "3. حسابك", p: ["استخدم بريدك الصحيح وبيانات صحيحة.", "لا تعطِ رمز الدخول لأحد، وأنت مسؤول عمّا يتم من حسابك."] },
+      { h: "4. طلبك", p: ["تقديم الطلب لا يعني قبول القضية ولا ضمان نتيجتها.", "نرد عادة خلال 3 أيام، وبحد أقصى 10 أيام."] },
+      { h: "5. المحامي والأتعاب", p: ["يُبلغك المحامي أو مقدّم الخدمة بالأتعاب قبل بدء العمل، ولا يلزمك شيء قبل موافقتك.", "لا تدفع أي مبلغ دون اتفاق مكتوب.", "المحامي مسؤول عن عمله المهني وفق الأنظمة السعودية."] },
+      { h: "6. المستندات", p: ["ارفع فقط ما يحق لك مشاركته من مستندات.", "تُستخدم مستنداتك لقضيتك فقط، والتفاصيل في سياسة الخصوصية."] },
+      { h: "7. ما يُمنع", p: ["تقديم معلومات كاذبة أو مستندات مزوّرة.", "الإساءة أو التهديد أو مضايقة أي أحد.", "استخدام الموقع في أي أمر مخالف للأنظمة السعودية."] },
+      { h: "8. التقييمات", p: ["نراجع التقييمات قبل نشرها، ويحق لنا عدم نشر المسيء أو الكاذب منها."] },
+      { h: "9. حدود المسؤولية", p: ["لا نضمن نتيجة أي قضية.", "ولا نتحمل قرارات المحاكم أو الجهات الحكومية أو صاحب العمل."] },
+      { h: "10. النظام المطبّق", p: ["تخضع هذه الشروط لأنظمة المملكة العربية السعودية، ويختص بالنظر في أي نزاع الجهات القضائية المختصة في المملكة.", "عند الاختلاف بين الترجمات يُعتمد النص العربي."] },
+      { h: "11. التعديل", p: ["قد نعدّل هذه الشروط، ونحدّث تاريخها في هذه الصفحة عند التعديل."] },
+      { h: "12. التواصل", p: ["لأي سؤال راسلنا من صفحة «تواصل معنا»."] },
+    ],
+  },
+  en: {
+    title: "Terms of use",
+    updated: "Last updated: January 2027",
+    agree: "By submitting you agree to our terms of use and privacy policy.",
+    sections: [
+      { h: "1. Who we are", p: ["Probashi Amanot is an online platform that connects Bangladeshi workers in Saudi Arabia, and those who have returned, with licensed lawyers, legal consultants and experienced service providers in Saudi Arabia.", "The platform is not a law firm or a government body."] },
+      { h: "2. Information on the site", p: ["What the site says about laws, deadlines, prices and zones is general information, not legal advice on your case.", "Laws and prices change. Check the official source or your lawyer before deciding anything."] },
+      { h: "3. Your account", p: ["Use your own correct email and correct details.", "Do not share your login code. You are responsible for what is done from your account."] },
+      { h: "4. Your request", p: ["Submitting a request does not mean the case is accepted or that any result is guaranteed.", "We usually reply within 3 days, and at most within 10 days."] },
+      { h: "5. Lawyers and fees", p: ["The lawyer or provider tells you the fee before work starts. You owe nothing until you agree.", "Do not pay anyone without a written agreement.", "Lawyers are responsible for their professional work under Saudi law."] },
+      { h: "6. Documents", p: ["Upload only documents you have the right to share.", "Your documents are used only for your case; see the privacy policy."] },
+      { h: "7. Not allowed", p: ["False information or forged documents.", "Abuse, threats or harassment of anyone.", "Using the site for anything against Saudi law."] },
+      { h: "8. Reviews", p: ["We check reviews before publishing and may decline abusive or false ones."] },
+      { h: "9. Limits of responsibility", p: ["We do not guarantee the outcome of any case.", "We are not responsible for decisions of courts, government offices or employers."] },
+      { h: "10. Governing law", p: ["These terms are governed by the laws of the Kingdom of Saudi Arabia, and disputes go to the competent judicial authorities in the Kingdom.", "If translations differ, the Arabic text governs."] },
+      { h: "11. Changes", p: ["We may change these terms and will update the date on this page when we do."] },
+      { h: "12. Contact", p: ["For any question, write to us from the Contact page."] },
+    ],
+  },
+};
