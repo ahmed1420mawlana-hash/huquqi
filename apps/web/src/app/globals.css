@@ -55,6 +55,8 @@ main{padding-block:32px 64px}
 .hero h1{font-size:clamp(28px,4.4vw,42px);margin-top:10px}
 .hero-flags{display:flex;gap:clamp(12px,3vw,28px);margin-top:20px}
 .hero-flags canvas{display:block;width:min(44%,230px);aspect-ratio:22/21}
+/* Beside the options, the flags sit at the bottom of the column: the poles end level with the last option (Hajj visas), 21px above the card's edge */
+@media (min-width:861px){.hero-text{align-self:stretch;display:flex;flex-direction:column}.hero-flags{margin-top:auto;padding-top:20px;margin-bottom:21px}}
 @media (max-width:860px){.hero-flags{margin-top:4px}.hero-flags canvas{width:min(38%,150px)}}
 .hero .lead{color:var(--band-muted);font-size:17px;max-width:46ch}
 
