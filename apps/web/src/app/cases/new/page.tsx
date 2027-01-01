@@ -2,8 +2,7 @@ import { redirect } from "next/navigation";
 import { isCaseType } from "@huquqi/core";
 import { getT } from "@/lib/locale";
 import { requireUser } from "@/lib/session";
-import { directUploads } from "@/lib/storage";
-import { CaseStarter } from "@/components/CaseStarter";
+import { OptionList } from "@/components/OptionList";
 
 export default async function NewCase({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   await requireUser(["WORKER", "ADMIN"]);
@@ -15,7 +14,7 @@ export default async function NewCase({ searchParams }: { searchParams: Promise<
     <div className="wrap stack" style={{ maxWidth: 760 }}>
       <h1 className="page-title">{t.home.pick}</h1>
       <p className="muted" style={{ margin: 0 }}>{t.home.pickLead}</p>
-      <CaseStarter locale={locale} direct={directUploads()} loggedIn />
+      <OptionList locale={locale} />
     </div>
   );
 }
