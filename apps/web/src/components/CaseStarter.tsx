@@ -24,16 +24,15 @@ function readDraft(): Draft | null {
 }
 
 /**
- * The list of case types. Clicking one opens three empty boxes right under it:
- * the facts, the requests and the documents. Visitors who are not logged in keep what they
- * typed while they log in, and land back here with it filled in.
+ * The list of case types; each one opens its own full page (/service/<type>, or /realestate).
+ * With `only`, renders that one type's form. Visitors who are not logged in keep what they
+ * typed while they log in, and land back on the same page with it filled in.
  */
 export function CaseStarter({
-  locale, direct, loggedIn, initialType, only,
-}: { locale: Locale; direct: boolean; loggedIn: boolean; initialType?: CaseType; only?: Offered }) {
+  locale, direct, loggedIn, only,
+}: { locale: Locale; direct: boolean; loggedIn: boolean; only?: Offered }) {
   const t = messages[locale];
   const router = useRouter();
-  const [open, setOpen] = useState<CaseType | null>(only ?? initialType ?? null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +44,6 @@ export function CaseStarter({
     const d = readDraft();
     if (d) {
       setDraft(d);
-      setOpen(d.type);
       setExit(d.exitDate ?? "");
     }
   }, [loggedIn]);
@@ -70,7 +68,7 @@ export function CaseStarter({
           type, description: fd.get("description"), requests: fd.get("requests"), exitDate: fd.get("exitDate") ?? "",
         }));
       } catch {}
-      router.push("/login?next=/cases/new");
+      router.push(`/login?next=/service/${type}`);
       return;
     }
     setPending(true);
@@ -187,29 +185,12 @@ export function CaseStarter({
     <h3 id={`grp-${g.key}`}>{t.home.groups[g.key]}</h3>
     <ul className="starter">
       {g.types.map((type) => {
-        const isOpen = open === type;
-        const d = draft?.type === type ? draft : null;
         return (
-          <li key={type} className={isOpen ? "open" : ""}>
-            {type === "realestate" && !only ? (
-              <Link href="/realestate" className="starter-head" data-type={type}>
-                <span className="starter-title"><CaseIcon type={type} /><span>{t.caseType[type]}</span></span>
-                <span aria-hidden="true" className="chev">{locale === "ar" ? "←" : "→"}</span>
-              </Link>
-            ) : (
-            <button
-              type="button"
-              className="starter-head"
-              aria-expanded={isOpen}
-              aria-controls={`case-${type}`}
-              data-type={type}
-              onClick={() => { setOpen(isOpen ? null : type); setError(null); setExit(d?.exitDate ?? ""); }}
-            >
+          <li key={type}>
+            <Link href={type === "realestate" ? "/realestate" : `/service/${type}`} className="starter-head" data-type={type}>
               <span className="starter-title"><CaseIcon type={type} /><span>{t.caseType[type]}</span></span>
-              <span aria-hidden="true" className="chev">{isOpen ? "−" : "+"}</span>
-            </button>
-            )}
-            {isOpen && renderForm(type, d)}
+              <span aria-hidden="true" className="chev">{locale === "ar" ? "←" : "→"}</span>
+            </Link>
           </li>
         );
       })}

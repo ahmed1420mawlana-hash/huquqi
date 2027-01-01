@@ -35,3 +35,16 @@ export async function visitStats() {
     pages: pages.map((p) => ({ path: p.path, views: p._count._all })),
   };
 }
+
+/**
+ * Visits shown on the home page: every entry to the site counts, whoever it is.
+ * Page views from before entries were marked count once per visitor per day.
+ */
+export async function visitCount(): Promise<number> {
+  const first = await db.pageView.findFirst({ where: { entry: true }, orderBy: { createdAt: "asc" }, select: { createdAt: true } });
+  const [entries, legacy] = await Promise.all([
+    db.pageView.count({ where: { entry: true } }),
+    db.pageView.groupBy({ by: ["visitor", "day"], where: first ? { createdAt: { lt: first.createdAt } } : {} }),
+  ]);
+  return entries + legacy.length;
+}

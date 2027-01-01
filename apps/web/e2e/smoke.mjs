@@ -11,6 +11,12 @@ const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const SHOTS = process.env.SHOTS_DIR;
 const seen = (page, sel) => page.locator(sel).first().waitFor({ timeout: 10000 }).then(() => true, () => false);
 const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
+/** Opens an option: every option has its own full page now, not a dropdown. */
+async function openOption(page, type) {
+  await page.click(`.starter-head[data-type="${type}"]`);
+  await page.waitForURL(`**/service/${type}`);
+  await page.locator(`#case-${type}`).waitFor();
+}
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("✓", m); };
 
 // On a password-protected demo deployment, pass DEMO_PASSWORD to get past the gate.
@@ -99,16 +105,27 @@ try {
   ok((await w.locator("html").getAttribute("lang")) === "bn", "default language is Bengali");
   ok(await w.locator(".marks li").count() === 0, "home no longer shows the three icon boxes");
   ok(await w.locator("section.gallery").count() === 1, "photos and videos section on the home page");
+  {
+    const num = async (p) => Number((await p.locator(".visit-count b").textContent()).replace(/[০-৯]/g, (c) => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g, ""));
+    const before = await num(w);
+    const n = await (await newPage()).newPage();
+    await n.goto(BASE + "/"); await n.waitForTimeout(800);
+    await n.reload();
+    ok(await num(n) >= before + 1, "home page shows the number of visits, and a new visitor adds one");
+    await n.close();
+  }
   ok(await w.locator(".hero details.more, .hero .res").count() === 0, "no labour details on the home page itself");
   ok(await w.locator(".starter-head").count() === 11, "eleven options, salary and end of service merged, property ownership and contracts added");
   ok(await w.locator('.starter-group').nth(2).locator('.starter-head').first().getAttribute("data-type") === "contracts", "contracts option leads the paperwork and services group");
-  await w.click('.starter-head[data-type="contracts"]');
+  ok(await w.locator('a.starter-head[data-type="labour"]').getAttribute("href") === "/service/labour" && await w.locator("#case-labour").count() === 0, "options open their own full page, not a dropdown");
+  await openOption(w, "contracts");
+  ok(await w.locator("h1.service-title").textContent().then((x) => x.includes("চুক্তি")), "the option page has its own title");
   const cf = w.locator("#case-contracts");
   ok(await cf.locator("select#kind option").count() === 6 && await cf.locator("textarea").count() === 1, "contracts: details box with the contract type (commercial, construction, employment...)");
   const order = await cf.locator(":scope > .f").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "details" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[type=checkbox]") ? "need" : "?"));
   ok(order.join(",") === "details,file,need", "contracts boxes in order: details, then file upload, then what is needed");
   ok(await cf.locator('input[name="need"]').count() === 3, "contracts: drafting, review or notarisation");
-  await w.click('.starter-head[data-type="contracts"]');
+  await w.goto(BASE + "/");
   ok(await w.locator('a.starter-head[data-type="realestate"]').getAttribute("href") === "/realestate", "property option opens its own full page, not a dropdown");
   await w.click('.starter-head[data-type="realestate"]');
   await w.waitForURL("**/realestate");
@@ -141,11 +158,19 @@ try {
   ok(await w.locator('.starter-head[data-type="translation"]').textContent().then((x) => x.includes("সত্যায়ন")), "translation option includes attestation");
   for (const k of ["poa", "invest"]) ok(await w.locator(`.starter-head[data-type="${k}"]`).count() === 1, `${k} option`);
   ok(await w.locator('.starter-head[data-type="commercial"]').count() === 1 && await w.locator('.starter-head[data-type="general"]').count() === 1, "commercial and general options");
-  await w.click('.starter-head[data-type="labour"]');
+  await openOption(w, "labour");
   ok(await w.locator("#case-labour details.more").count() === 1, "labour details are inside the labour option");
   ok(!(await w.locator("#case-labour details.more .res").first().isVisible()), "and folded away");
-  await w.click('.starter-head[data-type="hajj"]');
+  ok(await w.locator(".option-nav a.prev").getAttribute("href") === "/service/commercial" && await w.locator(".option-nav a.next").getAttribute("href") === "/service/invest", "labour page has previous and next with arrows");
+  await w.click(".option-nav a.next");
+  await w.waitForURL("**/service/invest");
+  ok(await w.locator("#case-invest").count() === 1, "next opens the following option's page");
+  await w.goto(BASE + "/realestate");
+  ok(await w.locator(".option-nav a").count() === 2, "property page also has previous and next");
+  await w.goto(BASE + "/");
+  await openOption(w, "hajj");
   ok(await seen(w, "#case-hajj .res >> text=নুসুক"), "Hajj and Umrah option explains itself");
+  await w.goto(BASE + "/");
   ok(await w.locator(".starter-group").count() === 3, "home options are in three groups");
   // The platform name opens the site menu; the contact and feedback forms reach the admin.
   await w.click("button.brand");
@@ -186,13 +211,13 @@ try {
   // Visitor on the home page: picking an option opens the three empty boxes under it.
   const v = await (await newPage()).newPage();
   await v.goto(BASE + "/");
-  await v.click('.starter-head[data-type="bank"]');
+  await openOption(v, "bank");
   ok(await v.locator("#case-bank textarea, #case-bank input[type=file]").count() === 3, "option opens three boxes: facts, requests, documents");
   ok(await v.locator("#case-bank #description").inputValue() === "", "boxes start empty");
   await v.close();
 
   await w.goto(BASE + "/cases/new");
-  await w.click('.starter-head[data-type="labour"]');
+  await openOption(w, "labour");
   const exit = new Date(); exit.setMonth(exit.getMonth() - 2);
   await w.fill("#exitDate", exit.toISOString().slice(0, 10));
   ok(await w.locator("#case-labour textarea, #case-labour input[type=file]").count() === 3, "three boxes: facts, requests, documents");
@@ -215,7 +240,7 @@ try {
   {
     const c = await (await newPage({ viewport: { width: 400, height: 860 }, storageState: await w.context().storageState() })).newPage();
     await c.goto(BASE + "/cases/new");
-    await c.click('.starter-head[data-type="contracts"]');
+    await openOption(c, "contracts");
     await c.selectOption("#kind", "contracting");
     await c.fill("#case-contracts #description", "বাড়ি বানানোর ঠিকাদারি চুক্তি, ৩ মাসে কাজ শেষ। test");
     await c.click("#case-contracts button.btn");
@@ -253,17 +278,17 @@ try {
   // A visitor fills an option, logs in, and comes back with the text still there.
   const vis = await (await newPage()).newPage();
   await vis.goto(BASE + "/");
-  await vis.click('.starter-head[data-type="hajj"]');
+  await openOption(vis, "hajj");
   await vis.fill("#description", "Umrah visa refused. test draft");
   await vis.fill("#requests", "Check for an entry ban.");
   await vis.click("#case-hajj button.btn");
-  await vis.waitForURL("**/login?next=/cases/new");
+  await vis.waitForURL("**/login?next=/service/hajj");
   await vis.fill("#email", "visitor@huquqi.test");
   await vis.click('button[value="send"]');
   await seen(vis, ".devcode");
   await vis.fill("#code", (await vis.locator(".devcode").textContent()).match(/\d{6}/)[0]);
   await vis.click('button[value="verify"]');
-  await vis.waitForURL("**/cases/new");
+  await vis.waitForURL("**/service/hajj");
   ok(await seen(vis, "#case-hajj #description"), "after login the same option is open");
   ok(await vis.locator("#case-hajj #description").inputValue() === "Umrah visa refused. test draft", "what the visitor typed is kept");
 
