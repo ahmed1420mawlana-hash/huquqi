@@ -254,6 +254,16 @@ try {
   const vsrc = await anonHome.locator(".gallery video").first().getAttribute("src");
   const part = await anonHome.request.get(BASE + vsrc, { headers: { Range: "bytes=0-99" } });
   ok(part.status() === 206 && (await part.body()).length === 100, "video supports seeking (range requests)");
+  ok(await anonHome.locator('.gallery iframe.fb-video[src*="1626817182396026"]').count() === 1, "the Rayyal Basham video plays from Facebook on the home page");
+  await a.fill("#fb-link", "https://example.com/video/1");
+  await a.click("#fb-video button");
+  ok(await seen(a, "#fb-video .err"), "a non-Facebook link is refused");
+  await a.fill("#fb-link", "https://www.facebook.com/reel/1234567890/");
+  await a.fill("#fb-caption", `FB ${cap}`);
+  await a.click("#fb-video button");
+  ok(await seen(a, "#fb-video .okmsg"), "admin adds a Facebook video by its link");
+  await anonHome.reload();
+  ok(await anonHome.locator('.gallery iframe.fb-video[src*="1234567890"]').count() === 1, "the added Facebook video shows on the home page");
   await a.goto(BASE + "/admin");
   ok(await a.locator("table").first().isVisible(), "admin dashboard loads");
   const digits = (x) => x.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g, "");

@@ -2,6 +2,14 @@ import type { Locale, Messages } from "@huquqi/core";
 import { db } from "@/lib/db";
 import { directUploads } from "@/lib/storage";
 import { MediaForm } from "@/app/admin/MediaForm";
+import { FacebookVideoForm } from "@/app/admin/FacebookVideoForm";
+
+const fbPlayer = (link: string) =>
+  `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&show_text=false`;
+
+function FacebookVideo({ link, title }: { link: string; title: string }) {
+  return <iframe className="fb-video" src={fbPlayer(link)} title={title} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen />;
+}
 import { removeMedia } from "@/app/admin/media-actions";
 
 /**
@@ -20,15 +28,25 @@ export async function Gallery({ t, locale, admin }: { t: Messages; locale: Local
         <div className="card stack">
           <h3 style={{ margin: 0 }}>{t.gallery.add}</h3>
           <MediaForm locale={locale} direct={directUploads()} />
+          <h3 style={{ margin: "8px 0 0" }}>{t.gallery.fbAdd}</h3>
+          <FacebookVideoForm locale={locale} />
         </div>
       )}
-      {items.length === 0 ? (
+      {items.length === 0 && t.gallery.featured.length === 0 ? (
         <div className="card muted gallery-empty">{t.gallery.empty}</div>
       ) : (
         <ul className={`gallery-grid ${admin ? "admin" : ""}`}>
+          {t.gallery.featured.map((f) => (
+            <li key={f.link} className="card">
+              <FacebookVideo link={f.link} title={f.caption} />
+              <p>{f.caption}</p>
+            </li>
+          ))}
           {items.map((m) => (
             <li key={m.id} className="card">
-              {m.kind === "video" ? (
+              {m.kind === "facebook" && m.link ? (
+                <FacebookVideo link={m.link} title={m.caption ?? t.gallery.title} />
+              ) : m.kind === "video" ? (
                 <video src={`/api/media/${m.id}`} controls preload="metadata" playsInline />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element

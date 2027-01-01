@@ -175,6 +175,7 @@ button.brand{background:none;border:0;padding:0;cursor:pointer;font-family:inher
 .gallery{padding-block:8px 40px}
 .gallery-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gallery-grid li{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.gallery-grid .fb-video{display:block;width:100%;aspect-ratio:9/16;max-height:560px;border:0;background:#000}
 .gallery-grid img,.gallery-grid video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
 .gallery-grid p{margin:0;padding:10px 14px;font-size:14.5px}
 .gallery-grid.admin form{padding:0 14px 12px}
