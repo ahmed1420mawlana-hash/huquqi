@@ -26,7 +26,9 @@ h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
 .top{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 1px 8px rgba(16,35,56,.06);position:relative;z-index:20}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:inherit;text-decoration:none}
-.mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--sky),var(--green));display:grid;place-items:center;color:var(--green-ink);font-family:var(--f-ar);font-weight:700}
+.brand-mark{--mark:#1668C7;width:42px;height:42px;flex:none} .brand-mark .palm{fill:var(--mark)} .brand-mark .pans{fill:#38B6F0}
+.brand-mark .strings{fill:none;stroke:var(--mark);stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme: dark){.brand-mark{--mark:#EAF4FF}}
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nav a,.nav button{color:var(--muted);text-decoration:none;font:inherit;font-size:14.5px;padding:6px 10px;border-radius:8px;background:none;border:0;cursor:pointer}
 .nav a:hover,.nav button:hover{color:var(--green);background:var(--paper)}
@@ -51,6 +53,9 @@ main{padding-block:32px 64px}
 .hero-grid>*{min-width:0}
 .eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--band-muted);font-weight:600}
 .hero h1{font-size:clamp(28px,4.4vw,42px);margin-top:10px}
+.hero-flags{display:flex;gap:clamp(12px,3vw,28px);margin-top:20px}
+.hero-flags canvas{display:block;width:min(44%,230px);aspect-ratio:22/21}
+@media (max-width:860px){.hero-flags{margin-top:4px}.hero-flags canvas{width:min(38%,150px)}}
 .hero .lead{color:var(--band-muted);font-size:17px;max-width:46ch}
 
 .card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px}
