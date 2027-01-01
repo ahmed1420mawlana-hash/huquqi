@@ -5,7 +5,11 @@ export const LOCALES = ["bn", "ar", "en"] as const;
 export const PROVIDER_SERVICES = ["consultant", "translator", "agent", "expert", "office", "other"] as const;
 export type ProviderService = (typeof PROVIDER_SERVICES)[number];
 
-type OfferedType = "general" | "court" | "commercial" | "invest" | "realestate" | "poa" | "translation" | "hajj" | "labour" | "bank";
+export const CONTRACT_KINDS = ["commercial", "contracting", "labour", "rent", "partnership", "other"] as const;
+export type ContractKind = (typeof CONTRACT_KINDS)[number];
+export const CONTRACT_NEEDS = ["draft", "review", "attest"] as const;
+export type ContractNeed = (typeof CONTRACT_NEEDS)[number];
+type OfferedType = "general" | "court" | "commercial" | "invest" | "realestate" | "contracts" | "poa" | "translation" | "hajj" | "labour" | "bank";
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "bn";
 
@@ -36,7 +40,7 @@ type Msgs = {
     labourTitle: string; daysLeft: (n: string) => string; labourBody: (date: string) => string;
     labourLateTitle: string; labourLateBody: string;
     bankTitle: string; bankBody: string; insTitle: string; insBody: string;
-    otherTitle: string; otherBody: string; transTitle: string; transBody: string; hajjTitle: string; hajjBody: string; comTitle: string; comBody: string; poaTitle: string; poaBody: string; invTitle: string; invBody: string; reTitle: string; reLead: string; reRules: { h: string; p: string }[]; reNote: string; holyTitle: string; holyLead: string; makkah: string; madinah: string; meaning: string; source: string; holy: { city: "makkah" | "madinah"; text: string; ref: string; note: string; audio?: string }[]; listen: string; genTitle: string; genBody: string; disclaimer: string;
+    otherTitle: string; otherBody: string; transTitle: string; transBody: string; hajjTitle: string; hajjBody: string; comTitle: string; comBody: string; poaTitle: string; poaBody: string; invTitle: string; invBody: string; reTitle: string; reLead: string; reRules: { h: string; p: string }[]; reNote: string; conTitle: string; conBody: string; holyTitle: string; holyLead: string; makkah: string; madinah: string; meaning: string; source: string; holy: { city: "makkah" | "madinah"; text: string; ref: string; note: string; audio?: string }[]; listen: string; genTitle: string; genBody: string; disclaimer: string;
   };
   bankStatus: Record<BankStatus, string>;
   caseType: Record<CaseType, string>;
@@ -54,6 +58,7 @@ type Msgs = {
     timeline: string; updates: string; noUpdates: string; documents: string; upload: string;
     noDocs: string; lawyer: string; noLawyer: string; deadline: string; channel: string;
     message: string; send: string; uploadHint: string; formats: string; box: Record<OfferedType, { facts: string; requests: string; docs: string }>;
+    contract: { details: string; kind: string; kinds: Record<ContractKind, string>; need: string; needHint: string; needs: Record<ContractNeed, string> };
     requests: string; requestsHint: string; uploading: (a: string, b: string) => string; uploadFailed: string; uploadDone: string; loginToSend: string; reattach: string;
   };
   lawyer: {
@@ -142,7 +147,7 @@ const bn: Msgs = {
       { h: "ব্যতিক্রম", p: "পারস্পরিকতার শর্তে দূতাবাস ও আন্তর্জাতিক সংস্থা, বিদেশি অংশীদারসহ কোম্পানি ও ফান্ড, এবং বিশেষ শর্তে অলাভজনক সংস্থা। উপসাগরীয় দেশের নাগরিকদের আলাদা আইন আছে।" },
       { h: "ফি ও শাস্তি", p: "অ-সৌদির সম্পত্তি লেনদেনে মূল্যের সর্বোচ্চ ৫% ফি, সঙ্গে রিয়েল এস্টেট লেনদেন কর। নিয়ম ভাঙলে ১ কোটি রিয়াল পর্যন্ত জরিমানা, আর ভুল তথ্যে কেনা সম্পত্তি নিলামে বিক্রি হতে পারে।" },
     ],
-    reNote: "এটি নির্দেশনার জন্য সারসংক্ষেপ। এলাকা ও বিস্তারিত রিয়েল এস্টেট কর্তৃপক্ষ প্রকাশ ও হালনাগাদ করে। কেনার আগে উকিল আপনার অবস্থা যাচাই করবেন।",
+    conTitle: "সই করার আগে", conBody: "উকিল চুক্তিটি পড়ে আপনার অধিকার বুঝিয়ে দেবেন। না বুঝে কোনো কাগজে সই বা টিপসই দেবেন না।", reNote: "এটি নির্দেশনার জন্য সারসংক্ষেপ। এলাকা ও বিস্তারিত রিয়েল এস্টেট কর্তৃপক্ষ প্রকাশ ও হালনাগাদ করে। কেনার আগে উকিল আপনার অবস্থা যাচাই করবেন।",
     listen: "শায়খ সুদাইসের কণ্ঠে শুনুন", holyTitle: "মক্কা ও মদিনা", holyLead: "কুরআন ও হাদিসে এই দুই শহরের কিছু ফজিলত, সংক্ষেপে:", makkah: "মক্কা", madinah: "মদিনা", meaning: "অর্থ", source: "উৎস: আল-মাকতাবা আশ-শামেলা (ফাতহুল মুনইম, তুহফাতুল আহওয়াযি, মানারুল কারি)।",
     holy: [
       { city: "makkah", audio: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/014035.mp3", text: "﴿وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَنْ نَعْبُدَ الْأَصْنَامَ﴾", ref: "[সূরা ইবরাহিম: ৩৫]", note: "ইবরাহিম (আ.) দোয়া করেছিলেন: হে আমার রব, এই শহরকে (মক্কা) নিরাপদ করুন এবং আমাকে ও আমার সন্তানদের মূর্তিপূজা থেকে দূরে রাখুন। আল্লাহ দোয়া কবুল করেছেন: হারামে শিকার, রক্তপাত ও গাছ কাটা নিষিদ্ধ।" },
@@ -157,7 +162,7 @@ const bn: Msgs = {
     disclaimer: "এটি একটি প্রাথমিক নির্দেশিকা, আইনি পরামর্শ নয়। চূড়ান্ত মূল্যায়ন করবেন সৌদি আরবের লাইসেন্সপ্রাপ্ত উকিল।",
   },
   bankStatus: { active: "এখনো চালু থাকতে পারে", frozen: "সম্ভবত ফ্রিজ", holding: "টাকা আলাদা অ্যাকাউন্টে", unclaimed: "দাবিহীন, কিন্তু টাকা আপনারই" },
-  caseType: { salary: "বকেয়া বেতন", eosb: "খিদমা (সার্ভিস বেনিফিট)", bank: "ব্যাংকের টাকা", court: "চলমান মামলা", accident: "দুর্ঘটনার ক্ষতিপূরণ", property: "গাড়ি বা সম্পত্তি", translation: "কাগজপত্র অনুবাদ ও সত্যায়ন", hajj: "হজ ও উমরাহ ভিসা", labour: "শ্রম মামলা (বেতন ও খিদমা)", commercial: "ব্যবসায়িক মামলা", general: "সাধারণ মামলা", poa: "ওকালা (পাওয়ার অব অ্যাটর্নি) তৈরি", invest: "সৌদিতে বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি", realestate: "জমি ও বাড়ির মালিকানা" },
+  caseType: { salary: "বকেয়া বেতন", eosb: "খিদমা (সার্ভিস বেনিফিট)", bank: "ব্যাংকের টাকা", court: "চলমান মামলা", accident: "দুর্ঘটনার ক্ষতিপূরণ", property: "গাড়ি বা সম্পত্তি", translation: "কাগজপত্র অনুবাদ ও সত্যায়ন", hajj: "হজ ও উমরাহ ভিসা", labour: "শ্রম মামলা (বেতন ও খিদমা)", commercial: "ব্যবসায়িক মামলা", general: "সাধারণ মামলা", poa: "ওকালা (পাওয়ার অব অ্যাটর্নি) তৈরি", invest: "সৌদিতে বিনিয়োগ ও প্রিমিয়াম রেসিডেন্সি", realestate: "জমি ও বাড়ির মালিকানা", contracts: "চুক্তি লেখা ও যাচাই" },
   stage: { submitted: "জমা হয়েছে", review: "উকিল দেখছেন", poa: "ওকালা প্রস্তুত", filed: "আবেদন জমা", hearing: "বৈঠক / শুনানি", judgment: "রায় / উত্তর", payout: "টাকা পাঠানো", closed: "বন্ধ" },
   auth: {
     title: "ইমেইল দিয়ে লগইন", email: "ইমেইল", emailHint: "আমরা আপনার ইমেইলে একটি ৬ সংখ্যার কোড পাঠাব।", send: "কোড পাঠান",
@@ -173,12 +178,14 @@ const bn: Msgs = {
     noUpdates: "এখনো কোনো আপডেট নেই।", documents: "কাগজপত্র", upload: "আপলোড", noDocs: "কোনো কাগজ আপলোড হয়নি।", lawyer: "উকিল",
     noLawyer: "উকিল নিয়োগের অপেক্ষায়", deadline: "শ্রম মামলার শেষ তারিখ", channel: "সরকারি মাধ্যম", message: "উকিলকে বার্তা", send: "পাঠান",
     formats: "PDF, ছবি বা Word, ১০০০ পৃষ্ঠা পর্যন্ত (প্রতি ফাইল ৫০০ MB পর্যন্ত), একসাথে কয়েকটি ফাইল দেওয়া যায়।",
+    contract: { details: "বিস্তারিত", kind: "চুক্তির ধরন", kinds: { commercial: "ব্যবসায়িক", contracting: "ঠিকাদারি (নির্মাণ)", labour: "শ্রম (চাকরি)", rent: "ভাড়া", partnership: "অংশীদারি", other: "অন্যান্য" }, need: "আপনি কী চান?", needHint: "এক বা একাধিক বেছে নিন।", needs: { draft: "নতুন চুক্তি লেখা", review: "চুক্তি যাচাই", attest: "সত্যায়ন (নোটারি)" } },
     box: {
       general: { facts: "বিষয়টি কী, কবে শুরু, আর অন্য পক্ষ কে (যদি থাকে)।", requests: "আপনি কী চান? যেমন: আইনি মতামত, দাবি করা, বা কোনো প্রক্রিয়া শেষ করা।", docs: "পাসপোর্ট বা পরিচয়পত্র, ইকামা, আর বিষয়টির সঙ্গে সম্পর্কিত কাগজ।" },
       court: { facts: "নাজিজে মামলা নম্বর (যদি থাকে), আদালত, পক্ষগণ, আর শেষ শুনানি বা রায়।", requests: "আপনি কী চান? যেমন: আপনার হয়ে মামলা চালানো, শুনানিতে হাজির থাকা, বা রায়ের বিরুদ্ধে আপত্তি।", docs: "মামলার আবেদন, শুনানির কার্যবিবরণী, রায় বা আদালতের সিদ্ধান্ত, পাসপোর্ট।" },
       commercial: { facts: "ব্যবসা বা চুক্তির ধরন, পক্ষগণ, বিরোধের টাকার পরিমাণ ও তারিখ।", requests: "আপনি কী চান? যেমন: পাওনা আদায়, চুক্তি বাতিল, অংশীদারি গুটিয়ে নেওয়া, বা ক্ষতিপূরণ।", docs: "চুক্তি, ইনভয়েস, বাণিজ্যিক নিবন্ধন, চিঠিপত্র, আর পেমেন্টের প্রমাণ।" },
       invest: { facts: "কোন ব্যবসা বা বিনিয়োগের পরিকল্পনা, আর সৌদিতে আপনার বর্তমান অবস্থা।", requests: "আপনি কী চান? যেমন: বিনিয়োগ মন্ত্রণালয়ের লাইসেন্স, প্রিমিয়াম রেসিডেন্সির আবেদন, বা কোম্পানি গঠন।", docs: "পাসপোর্ট, ইকামা (যদি থাকে), ব্যাংক স্টেটমেন্ট বা আর্থিক সামর্থ্যের প্রমাণ, ব্যবসার পরিকল্পনা।" },
       realestate: { facts: "শহর ও এলাকা, সম্পত্তির ধরন (জমি, ফ্ল্যাট, বাড়ি), আর আপনার ইকামার ধরন (সাধারণ, প্রিমিয়াম, বা সৌদিতে থাকেন না)।", requests: "আপনি কী চান? যেমন: মালিকানার যোগ্যতা যাচাই, ক্রয় চুক্তি পর্যালোচনা, মালিকানা হস্তান্তর ও নিবন্ধন, বা মক্কা-মদিনায় ব্যবহারের অধিকার।", docs: "পাসপোর্ট, ইকামা, সম্পত্তির দলিল বা তথ্য, আর বিক্রয় চুক্তি বা অগ্রিমের কাগজ (যদি থাকে)।" },
+      contracts: { facts: "কোন চুক্তি, কাদের মধ্যে, আর কী কী শর্ত চান। কোনো নির্দিষ্ট ধরন, ভাষা বা নমুনা অনুযায়ী লিখতে চাইলে তা-ও লিখুন।", requests: "", docs: "খসড়া চুক্তি, আগের চুক্তি বা নমুনা, আর দুই পক্ষের পরিচয়পত্র (যদি থাকে)।" },
       poa: { facts: "কাকে ওকালা দিতে চান, কী কাজের জন্য, আর আপনি সৌদির ভেতরে না বাইরে।", requests: "আপনি কী চান? যেমন: মামলার জন্য উকিলকে ওকালা, পাওনা তোলার জন্য, বা কেনাবেচার জন্য।", docs: "পাসপোর্ট বা পরিচয়পত্র, ইকামা, আর যাকে ওকালা দেবেন তার নাম ও পরিচয় নম্বর।" },
       translation: { facts: "কোন কাগজ অনুবাদ করাতে চান, কোন ভাষা থেকে কোন ভাষায়, আর কোথায় জমা দেবেন।", requests: "আপনি কী চান? যেমন: সত্যায়িত অনুবাদ, পররাষ্ট্র মন্ত্রণালয় বা দূতাবাসের সত্যায়ন, বা দুটোই।", docs: "যে কাগজ অনুবাদ ও সত্যায়ন করাতে চান তার পরিষ্কার ছবি।" },
       hajj: { facts: "হজ না উমরাহ, সম্ভাব্য সময়, আর কতজন যাবেন।", requests: "আপনি কী চান? যেমন: ভিসা করানো, আগের আবেদনের সমস্যা সমাধান, বা শর্ত জানা।", docs: "পাসপোর্ট, ছবি, আর প্রয়োজনীয় টিকার সনদ।" },
@@ -308,7 +315,7 @@ const ar: Msgs = {
       { h: "الاستثناءات", p: "البعثات الدبلوماسية والمنظمات الدولية بشرط المعاملة بالمثل وموافقة وزارة الخارجية، والشركات والصناديق التي فيها شريك غير سعودي، والجهات غير الربحية بضوابط خاصة. ولمواطني دول الخليج نظام تملك مستقل." },
       { h: "الرسوم والعقوبات", p: "رسم على التصرف العقاري لغير السعودي لا يزيد على 5% من قيمته، إضافة إلى ضريبة التصرفات العقارية. والمخالفة غرامتها حتى 10 ملايين ريال، وقد يُباع العقار بالمزاد إذا تم تملكه بمعلومات مضللة." },
     ],
-    reNote: "هذا ملخص للإرشاد، والنطاقات والتفاصيل تصدر وتتحدث من الهيئة العامة للعقار. يتحقق المحامي من وضعك قبل أي شراء.",
+    conTitle: "قبل التوقيع", conBody: "يقرأ المحامي العقد ويوضح لك حقوقك والتزاماتك. لا توقّع ولا تبصم على ورقة لا تفهمها.", reNote: "هذا ملخص للإرشاد، والنطاقات والتفاصيل تصدر وتتحدث من الهيئة العامة للعقار. يتحقق المحامي من وضعك قبل أي شراء.",
     listen: "استمع بصوت الشيخ عبدالرحمن السديس", holyTitle: "مكة المكرمة والمدينة المنورة", holyLead: "من فضائلهما في القرآن والسنة، باختصار:", makkah: "مكة المكرمة", madinah: "المدينة المنورة", meaning: "المعنى", source: "المصدر: المكتبة الشاملة (فتح المنعم شرح صحيح مسلم، تحفة الأحوذي، منار القاري).",
     holy: [
       { city: "makkah", audio: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/014035.mp3", text: "﴿وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَنْ نَعْبُدَ الْأَصْنَامَ﴾", ref: "[إبراهيم: 35]", note: "دعا إبراهيم عليه السلام ربه أن يجعل مكة بلداً آمناً لبني آدم ولكل ذي روح، فاستجاب الله دعاءه، فحرّم صيد الحرم وسفك الدم فيه وقطع شجره." },
@@ -323,7 +330,7 @@ const ar: Msgs = {
     disclaimer: "هذا إرشاد أولي وليس استشارة قانونية. التقييم النهائي يقدمه محامٍ سعودي مرخّص.",
   },
   bankStatus: { active: "قد يكون نشطاً", frozen: "مجمّد غالباً", holding: "الرصيد في حساب موحّد", unclaimed: "غير مطالَب به، والمال ما زال لك" },
-  caseType: { salary: "رواتب متأخرة", eosb: "مكافأة نهاية الخدمة", bank: "رصيد بنكي", court: "قضية قائمة", accident: "تعويض حادث", property: "سيارة أو ممتلكات", translation: "ترجمة المستندات ومصادقتها", hajj: "تأشيرات الحج والعمرة", labour: "قضية عمالية (رواتب ونهاية خدمة)", commercial: "قضايا تجارية", general: "قضايا عامة", poa: "إصدار الوكالات", invest: "الاستثمار في السعودية والإقامة المميزة", realestate: "تملك العقارات والمنازل" },
+  caseType: { salary: "رواتب متأخرة", eosb: "مكافأة نهاية الخدمة", bank: "رصيد بنكي", court: "قضية قائمة", accident: "تعويض حادث", property: "سيارة أو ممتلكات", translation: "ترجمة المستندات ومصادقتها", hajj: "تأشيرات الحج والعمرة", labour: "قضية عمالية (رواتب ونهاية خدمة)", commercial: "قضايا تجارية", general: "قضايا عامة", poa: "إصدار الوكالات", invest: "الاستثمار في السعودية والإقامة المميزة", realestate: "تملك العقارات والمنازل", contracts: "صياغة العقود ومراجعتها" },
   stage: { submitted: "مُقدَّمة", review: "قيد المراجعة", poa: "إعداد الوكالة", filed: "تم التقديم", hearing: "جلسات", judgment: "الحكم / الرد", payout: "التحويل", closed: "مغلقة" },
   auth: {
     title: "الدخول بالبريد الإلكتروني", email: "البريد الإلكتروني", emailHint: "نرسل إلى بريدك رمزاً من 6 أرقام.", send: "أرسل الرمز",
@@ -339,12 +346,14 @@ const ar: Msgs = {
     noUpdates: "لا توجد تحديثات بعد.", documents: "المستندات", upload: "رفع", noDocs: "لم تُرفع مستندات.", lawyer: "المحامي",
     noLawyer: "بانتظار تعيين محامٍ", deadline: "آخر موعد للقضية العمالية", channel: "القناة الرسمية", message: "رسالة للمحامي", send: "إرسال",
     formats: "PDF أو صور أو Word حتى 1000 صفحة (حتى 500 ميجابايت للملف)، ويمكن رفع عدة ملفات معاً.",
+    contract: { details: "التفاصيل", kind: "نوع العقد", kinds: { commercial: "تجاري", contracting: "مقاولات", labour: "عمالي", rent: "إيجار", partnership: "شراكة", other: "غير ذلك" }, need: "المطلوب", needHint: "اختر واحداً أو أكثر.", needs: { draft: "صياغة", review: "مراجعة", attest: "توثيق" } },
     box: {
       general: { facts: "ما الموضوع، ومتى بدأ، ومن الطرف الآخر إن وجد.", requests: "ماذا تريد؟ مثلاً: رأي قانوني، أو مطالبة، أو إنهاء إجراء.", docs: "الهوية أو الجواز، والإقامة، وأي ورقة تتعلق بالموضوع." },
       court: { facts: "رقم القضية في ناجز إن وجد، والمحكمة، والأطراف، وآخر جلسة أو حكم.", requests: "ماذا تريد؟ مثلاً: متابعة القضية نيابةً عنك، أو حضور الجلسات، أو الاعتراض على الحكم.", docs: "صحيفة الدعوى، ومحاضر الجلسات، والحكم أو قرار المحكمة، والهوية أو الجواز." },
       commercial: { facts: "طبيعة النشاط أو العقد، والأطراف، والمبلغ المتنازع عليه، والتواريخ.", requests: "ماذا تريد؟ مثلاً: تحصيل دين، أو فسخ عقد، أو تصفية شراكة، أو تعويض.", docs: "العقد، والفواتير، والسجل التجاري، والمراسلات، وإثباتات الدفع." },
       invest: { facts: "نوع النشاط أو الاستثمار الذي تخطط له، ووضعك الحالي في السعودية.", requests: "ماذا تريد؟ مثلاً: ترخيص من وزارة الاستثمار، أو التقديم على الإقامة المميزة، أو تأسيس شركة.", docs: "الجواز، والإقامة إن وجدت، وكشف حساب أو إثبات ملاءة مالية، وخطة العمل إن وجدت." },
       realestate: { facts: "المدينة والحي، ونوع العقار (أرض، شقة، منزل)، ونوع إقامتك (عادية أو مميزة أو غير مقيم).", requests: "ماذا تريد؟ مثلاً: التحقق من أهليتك للتملك، أو مراجعة عقد الشراء، أو نقل الملكية وتسجيلها، أو حق انتفاع في مكة أو المدينة.", docs: "الجواز، والإقامة، وصك العقار أو بياناته، وعقد البيع أو العربون إن وجد." },
+      contracts: { facts: "نوع العقد وأطرافه والشروط التي تريدها، واذكر إن كنت تريد كتابته وفق نمط أو نموذج أو لغة معيّنة.", requests: "", docs: "مسودة العقد أو العقد الحالي أو النموذج، وهويات الأطراف إن وجدت." },
       poa: { facts: "لمن تريد الوكالة، وفي أي غرض، وهل أنت داخل السعودية أو خارجها.", requests: "ماذا تريد؟ مثلاً: وكالة لمحامٍ في قضية، أو لاستلام مستحقات، أو لبيع وشراء.", docs: "الجواز أو الهوية، والإقامة، وبيانات الوكيل (الاسم ورقم الهوية)." },
       translation: { facts: "ما المستندات التي تريد ترجمتها، ومن أي لغة إلى أي لغة، والجهة التي ستقدمها لها.", requests: "ماذا تريد؟ مثلاً: ترجمة معتمدة، أو مصادقة من الخارجية أو السفارة، أو الاثنين.", docs: "صور واضحة من المستندات المطلوب ترجمتها ومصادقتها." },
       hajj: { facts: "حج أم عمرة، والموعد المتوقع، وعدد الأشخاص.", requests: "ماذا تريد؟ مثلاً: إصدار التأشيرة، أو حل مشكلة في طلب سابق، أو الاستفسار عن الشروط.", docs: "الجوازات، والصور الشخصية، وشهادات التطعيم المطلوبة." },
@@ -474,7 +483,7 @@ const en: Msgs = {
       { h: "Exceptions", p: "Diplomatic missions and international organisations on reciprocity with Foreign Ministry approval; companies and funds with non-Saudi shareholders; non-profits under special rules. GCC citizens have a separate law." },
       { h: "Fees and penalties", p: "A fee of up to 5% of the value on a non-Saudi's property transaction, plus the real estate transaction tax. Violations carry fines up to SAR 10 million, and property bought with misleading information can be sold at auction." },
     ],
-    reNote: "This is a guide only; the zones and details are issued and updated by the Real Estate General Authority. A lawyer checks your situation before any purchase.",
+    conTitle: "Before you sign", conBody: "A lawyer reads the contract and explains your rights and duties. Never sign or thumbprint a paper you do not understand.", reNote: "This is a guide only; the zones and details are issued and updated by the Real Estate General Authority. A lawyer checks your situation before any purchase.",
     listen: "Listen, recited by Sheikh Abdul Rahman Al-Sudais", holyTitle: "Makkah and Madinah", holyLead: "Some of their virtues in the Qur'an and Sunnah, in brief:", makkah: "Makkah", madinah: "Madinah", meaning: "Meaning", source: "Source: al-Maktaba al-Shamela (Fath al-Mun'im, Tuhfat al-Ahwadhi, Manar al-Qari).",
     holy: [
       { city: "makkah", audio: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/014035.mp3", text: "﴿وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَنْ نَعْبُدَ الْأَصْنَامَ﴾", ref: "[Ibrahim 14:35]", note: "Meaning: Abraham prayed, \"My Lord, make this city (Makkah) secure, and keep me and my sons from worshipping idols.\" God answered: hunting, bloodshed and cutting trees are forbidden in the sanctuary." },
@@ -489,7 +498,7 @@ const en: Msgs = {
     disclaimer: "This is first guidance, not legal advice. A licensed Saudi lawyer gives the final review.",
   },
   bankStatus: { active: "May still be active", frozen: "Likely frozen", holding: "Balance in holding account", unclaimed: "Unclaimed, but still yours" },
-  caseType: { salary: "Unpaid salary", eosb: "End-of-service benefit", bank: "Bank balance", court: "Open court case", accident: "Accident compensation", property: "Car or property", translation: "Document translation & attestation", hajj: "Hajj & Umrah visas", labour: "Labour claim (salary & end of service)", commercial: "Commercial cases", general: "General cases", poa: "Power of attorney", invest: "Investing in Saudi Arabia & Premium Residency", realestate: "Owning property & a home" },
+  caseType: { salary: "Unpaid salary", eosb: "End-of-service benefit", bank: "Bank balance", court: "Open court case", accident: "Accident compensation", property: "Car or property", translation: "Document translation & attestation", hajj: "Hajj & Umrah visas", labour: "Labour claim (salary & end of service)", commercial: "Commercial cases", general: "General cases", poa: "Power of attorney", invest: "Investing in Saudi Arabia & Premium Residency", realestate: "Owning property & a home", contracts: "Drafting & reviewing contracts" },
   stage: { submitted: "Submitted", review: "Under review", poa: "Power of attorney", filed: "Filed", hearing: "Sessions", judgment: "Decision", payout: "Paid out", closed: "Closed" },
   auth: {
     title: "Log in with your email", email: "Email", emailHint: "We send a 6-digit code to your email.", send: "Send code",
@@ -505,12 +514,14 @@ const en: Msgs = {
     noUpdates: "No updates yet.", documents: "Documents", upload: "Upload", noDocs: "No documents uploaded.", lawyer: "Lawyer",
     noLawyer: "Waiting for a lawyer", deadline: "Labour claim deadline", channel: "Official channel", message: "Message your lawyer", send: "Send",
     formats: "PDF, images or Word, up to 1,000 pages (500 MB per file); you can pick several files at once.",
+    contract: { details: "Details", kind: "Type of contract", kinds: { commercial: "Commercial", contracting: "Construction", labour: "Employment", rent: "Lease", partnership: "Partnership", other: "Other" }, need: "What do you need?", needHint: "Pick one or more.", needs: { draft: "Drafting", review: "Review", attest: "Notarisation" } },
     box: {
       general: { facts: "What the matter is, when it started, and who the other party is, if any.", requests: "What do you want? For example: a legal opinion, a claim, or finishing a procedure.", docs: "ID or passport, iqama, and any paper related to the matter." },
       court: { facts: "Najiz case number if you have one, the court, the parties, and the last hearing or judgment.", requests: "What do you want? For example: a lawyer to follow the case for you, attend hearings, or appeal the judgment.", docs: "The claim, hearing minutes, the judgment or court decision, and your passport." },
       commercial: { facts: "The business or contract, the parties, the amount in dispute, and the dates.", requests: "What do you want? For example: collect a debt, end a contract, wind up a partnership, or compensation.", docs: "The contract, invoices, commercial registration, correspondence, and proof of payment." },
       invest: { facts: "The business or investment you plan, and your current status in Saudi Arabia.", requests: "What do you want? For example: a MISA licence, a Premium Residency application, or setting up a company.", docs: "Passport, iqama if any, a bank statement or proof of funds, and a business plan if you have one." },
       realestate: { facts: "City and district, the type of property (land, flat, house), and your residency (ordinary, Premium, or non-resident).", requests: "What do you want? For example: check you are allowed to own, review a purchase contract, transfer and register the title, or a right of use in Makkah or Madinah.", docs: "Passport, iqama, the title deed or property details, and the sale contract or deposit receipt if any." },
+      contracts: { facts: "The type of contract, the parties and the terms you want. Say if it must follow a set style, template or language.", requests: "", docs: "The draft, the current contract or a template, and the parties' IDs if you have them." },
       poa: { facts: "Who the power of attorney is for, what for, and whether you are inside or outside Saudi Arabia.", requests: "What do you want? For example: a POA for a lawyer in a case, to collect dues, or to buy and sell.", docs: "Passport or ID, iqama, and the agent's name and ID number." },
       translation: { facts: "Which documents, from which language into which, and where you will submit them.", requests: "What do you want? For example: certified translation, Foreign Ministry or embassy attestation, or both.", docs: "Clear copies of the documents to translate and attest." },
       hajj: { facts: "Hajj or Umrah, the expected date, and how many people.", requests: "What do you want? For example: issue the visa, fix a problem with an earlier application, or check the requirements.", docs: "Passports, photos, and the required vaccination certificates." },

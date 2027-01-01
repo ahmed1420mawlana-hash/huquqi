@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  CASE_GROUPS, CASE_TYPES, RE_TEXT, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
+  CASE_GROUPS, CASE_TYPES, CONTRACT_KINDS, CONTRACT_NEEDS, RE_TEXT, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
 } from "@huquqi/core";
 import { ACCEPT } from "@/lib/documents";
 import { uploadFiles } from "@/lib/upload-client";
@@ -54,6 +54,16 @@ export function CaseStarter({
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     fd.set("type", type);
+    if (type === "contracts") {
+      // The contract form asks for the kind and what is needed as choices; the lawyer reads them as text.
+      const c = t.cases.contract;
+      const needs = fd.getAll("need").map((n) => c.needs[n as (typeof CONTRACT_NEEDS)[number]]).filter(Boolean);
+      if (!needs.length) { setError(c.needHint); return; }
+      const kind = c.kinds[fd.get("kind") as (typeof CONTRACT_KINDS)[number]] ?? "";
+      fd.set("requests", `${c.need}: ${needs.join("، ")}`);
+      fd.set("description", `${c.kind}: ${kind}\n${fd.get("description") ?? ""}`);
+      fd.delete("need"); fd.delete("kind");
+    }
     if (!loggedIn) {
       try {
         sessionStorage.setItem(DRAFT, JSON.stringify({
@@ -83,6 +93,7 @@ export function CaseStarter({
   }
 
   function renderForm(type: Offered, d: Draft | null) {
+    if (type === "contracts") return renderContractForm(d);
     return (
       <form id={`case-${type}`} className="box3" onSubmit={(e) => onSubmit(e, type)}>
         {d && <p className="okmsg" style={{ margin: 0 }}>{t.cases.reattach}</p>}
@@ -108,6 +119,51 @@ export function CaseStarter({
             <input id="exitDate" name="exitDate" type="date" value={exit} onChange={(e) => setExit(e.target.value)} />
           </label>
         )}
+        {error && <p className="err" role="alert">{error}</p>}
+        {progress && (
+          <p className="hint num" role="status" style={{ margin: 0 }}>
+            {t.cases.uploading(localNum(progress.done, locale), localNum(progress.total, locale))}
+          </p>
+        )}
+        <div><button className="btn" disabled={pending}>{loggedIn ? t.cases.submit : t.cases.loginToSend}</button></div>
+      </form>
+    );
+  }
+
+  function renderContractForm(d: Draft | null) {
+    const c = t.cases.contract;
+    return (
+      <form id="case-contracts" className="box3" onSubmit={(e) => onSubmit(e, "contracts")}>
+        {d && <p className="okmsg" style={{ margin: 0 }}>{t.cases.reattach}</p>}
+        <TypeInfo type="contracts" exit={exit} locale={locale} />
+        <div className="f">
+          <span className="box-title"><b className="num">{localNum(1, locale)}</b>{c.details}</span>
+          <label className="f small" htmlFor="kind">
+            {c.kind}
+            <select id="kind" name="kind" defaultValue="commercial">
+              {CONTRACT_KINDS.map((k) => <option key={k} value={k}>{c.kinds[k]}</option>)}
+            </select>
+          </label>
+          <span className="hint">{t.cases.box.contracts.facts}</span>
+          <textarea id="description" name="description" aria-label={c.details} required defaultValue={(d?.description ?? "").replace(`${c.kind}: `, "").replace(/^[^\n]*\n/, d?.description?.startsWith(`${c.kind}: `) ? "" : "$&")} />
+        </div>
+        <label className="f" htmlFor="files">
+          <span className="box-title"><b className="num">{localNum(2, locale)}</b>{t.cases.documents}</span>
+          <span className="hint">{t.cases.box.contracts.docs} {t.cases.formats}</span>
+          <input id="files" name="files" type="file" multiple accept={ACCEPT} />
+        </label>
+        <fieldset className="f need">
+          <legend className="box-title"><b className="num">{localNum(3, locale)}</b>{c.need}</legend>
+          <span className="hint">{c.needHint}</span>
+          <div className="need-opts">
+            {CONTRACT_NEEDS.map((n) => (
+              <label key={n} className="need-opt">
+                <input type="checkbox" name="need" value={n} defaultChecked={!!d?.requests?.includes(c.needs[n])} />
+                <span>{c.needs[n]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         {error && <p className="err" role="alert">{error}</p>}
         {progress && (
           <p className="hint num" role="status" style={{ margin: 0 }}>
@@ -216,6 +272,7 @@ export function TypeInfo({ type, exit, locale }: { type: CaseType; exit: string;
     : type === "hajj" ? { title: t.check.hajjTitle, body: t.check.hajjBody }
     : type === "commercial" ? { title: t.check.comTitle, body: t.check.comBody }
     : type === "poa" ? { title: t.check.poaTitle, body: t.check.poaBody }
+    : type === "contracts" ? { title: t.check.conTitle, body: t.check.conBody }
     : type === "invest" ? { title: t.check.invTitle, body: t.check.invBody }
     : type === "general" ? { title: t.check.genTitle, body: t.check.genBody }
     : { title: t.check.otherTitle, body: t.check.otherBody };

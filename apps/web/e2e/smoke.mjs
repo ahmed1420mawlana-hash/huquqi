@@ -51,7 +51,15 @@ try {
   ok(await w.locator(".marks li").count() === 0, "home no longer shows the three icon boxes");
   ok(await w.locator("section.gallery").count() === 1, "photos and videos section on the home page");
   ok(await w.locator(".hero details.more, .hero .res").count() === 0, "no labour details on the home page itself");
-  ok(await w.locator(".starter-head").count() === 10, "ten options, salary and end of service merged, property ownership added");
+  ok(await w.locator(".starter-head").count() === 11, "eleven options, salary and end of service merged, property ownership and contracts added");
+  ok(await w.locator('.starter-group').nth(2).locator('.starter-head').first().getAttribute("data-type") === "contracts", "contracts option leads the paperwork and services group");
+  await w.click('.starter-head[data-type="contracts"]');
+  const cf = w.locator("#case-contracts");
+  ok(await cf.locator("select#kind option").count() === 6 && await cf.locator("textarea").count() === 1, "contracts: details box with the contract type (commercial, construction, employment...)");
+  const order = await cf.locator(":scope > .f, :scope > fieldset").evaluateAll((els) => els.map((e) => e.querySelector("textarea") ? "details" : e.querySelector("input[type=file]") ? "file" : e.querySelector("input[type=checkbox]") ? "need" : "?"));
+  ok(order.join(",") === "details,file,need", "contracts boxes in order: details, then file upload, then what is needed");
+  ok(await cf.locator('input[name="need"]').count() === 3, "contracts: drafting, review or notarisation");
+  await w.click('.starter-head[data-type="contracts"]');
   ok(await w.locator('a.starter-head[data-type="realestate"]').getAttribute("href") === "/realestate", "property option opens its own full page, not a dropdown");
   await w.click('.starter-head[data-type="realestate"]');
   await w.waitForURL("**/realestate");
@@ -155,6 +163,23 @@ try {
   const wa = await w.locator("#whatsapp a.btn.wa").getAttribute("href");
   ok(/^https:\/\/wa\.me\/8801700000000\?text=/.test(wa) && decodeURIComponent(wa).includes(ref), "whatsapp link with case ref");
   ok(await seen(w, "text=খিদমার টাকা আদায় করুন।"), "requests shown on case");
+  {
+    const c = await (await newPage({ viewport: { width: 400, height: 860 }, storageState: await w.context().storageState() })).newPage();
+    await c.goto(BASE + "/cases/new");
+    await c.click('.starter-head[data-type="contracts"]');
+    await c.selectOption("#kind", "contracting");
+    await c.fill("#case-contracts #description", "বাড়ি বানানোর ঠিকাদারি চুক্তি, ৩ মাসে কাজ শেষ। test");
+    await c.click("#case-contracts button.btn");
+    ok(await seen(c, "#case-contracts .err"), "contracts: must pick at least one of drafting, review or notarisation");
+    await c.check('#case-contracts input[name="need"][value="draft"]');
+    await c.check('#case-contracts input[name="need"][value="attest"]');
+    await c.click("#case-contracts button.btn");
+    await c.waitForURL(/\/cases\/[^/]+\?created=1/, { timeout: 60000 });
+    ok(await seen(c, "text=চুক্তি লেখা ও যাচাই"), "contract request created");
+    const body = await c.locator("main").textContent();
+    ok(body.includes("ঠিকাদারি (নির্মাণ)") && body.includes("নতুন চুক্তি লেখা") && body.includes("সত্যায়ন (নোটারি)"), "the lawyer sees the contract type and what is needed");
+    await c.close();
+  }
   ok(await w.locator('a.item[href^="/api/documents/"]').count() === 2, "documents uploaded with the case, incl. a 15 MB file");
   ok(!(await w.locator(".track").count()), "no stage tracking");
   ok(await w.locator("details.more .res.alert").count() === 1, "deadline on the case is inside the labour details");
