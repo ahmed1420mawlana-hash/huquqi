@@ -1,7 +1,8 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { START_TEXT, localNum, messages, type Locale } from "@huquqi/core";
+import { START_TEXT, localNum, messages, type Locale, TERMS_TEXT } from "@huquqi/core";
 import { uploadFiles } from "@/lib/upload-client";
 import { createCase } from "@/app/cases/actions";
 import { startSendCode, startVerify } from "./actions";
@@ -174,6 +175,7 @@ export function StartForm({ locale, me, direct }: { locale: Locale; me: Me; dire
         </p>
       )}
       <div><button type="submit" className="btn" disabled={pending || rec === "on"}>{pending ? s.sending : code ? s.verify : s.send}</button></div>
+      <p className="agree muted"><Link href="/terms">{TERMS_TEXT[locale].agree}</Link></p>
     </form>
   );
 }

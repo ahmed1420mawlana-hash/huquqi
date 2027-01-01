@@ -1,10 +1,9 @@
 "use client";
-import { CaseIcon } from "./CaseIcon";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  CASE_GROUPS, CASE_TYPES, CONTRACT_KINDS, CONTRACT_NEEDS, RE_TEXT, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale,
+  CASE_GROUPS, CASE_TYPES, CONTRACT_KINDS, CONTRACT_NEEDS, RE_TEXT, bankStatus, formatDate, isLabourType, labourDeadline, localNum, messages, type CaseType, type Locale, TERMS_TEXT,
 } from "@huquqi/core";
 import { ACCEPT } from "@/lib/documents";
 import { uploadFiles } from "@/lib/upload-client";
@@ -24,13 +23,12 @@ function readDraft(): Draft | null {
 }
 
 /**
- * The list of case types; each one opens its own full page (/service/<type>, or /realestate).
- * With `only`, renders that one type's form. Visitors who are not logged in keep what they
+ * The form for one case type, shown on that option's own page (/service/<type>, or /realestate). Visitors who are not logged in keep what they
  * typed while they log in, and land back on the same page with it filled in.
  */
 export function CaseStarter({
   locale, direct, loggedIn, only,
-}: { locale: Locale; direct: boolean; loggedIn: boolean; only?: Offered }) {
+}: { locale: Locale; direct: boolean; loggedIn: boolean; only: Offered }) {
   const t = messages[locale];
   const router = useRouter();
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -124,6 +122,7 @@ export function CaseStarter({
           </p>
         )}
         <div><button className="btn" disabled={pending}>{loggedIn ? t.cases.submit : t.cases.loginToSend}</button></div>
+        <p className="agree muted"><Link href="/terms">{TERMS_TEXT[locale].agree}</Link></p>
       </form>
     );
   }
@@ -169,36 +168,13 @@ export function CaseStarter({
           </p>
         )}
         <div><button className="btn" disabled={pending}>{loggedIn ? t.cases.submit : t.cases.loginToSend}</button></div>
+        <p className="agree muted"><Link href="/terms">{TERMS_TEXT[locale].agree}</Link></p>
       </form>
     );
   }
 
-  if (only) {
-    const d = draft?.type === only ? draft : null;
-    return <div className="starter-only">{renderForm(only, d)}</div>;
-  }
-
-  return (
-    <div className="starter-groups">
-    {CASE_GROUPS.map((g) => (
-    <section key={g.key} className="starter-group" aria-labelledby={`grp-${g.key}`}>
-    <h3 id={`grp-${g.key}`}>{t.home.groups[g.key]}</h3>
-    <ul className="starter">
-      {g.types.map((type) => {
-        return (
-          <li key={type}>
-            <Link href={type === "realestate" ? "/realestate" : `/service/${type}`} className="starter-head" data-type={type}>
-              <span className="starter-title"><CaseIcon type={type} /><span>{t.caseType[type]}</span></span>
-              <span aria-hidden="true" className="chev">{locale === "ar" ? "←" : "→"}</span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-    </section>
-    ))}
-    </div>
-  );
+  const d = draft?.type === only ? draft : null;
+  return <div className="starter-only">{renderForm(only, d)}</div>;
 }
 
 /** What applies to this type of case. Labour details stay folded inside the labour options. */
