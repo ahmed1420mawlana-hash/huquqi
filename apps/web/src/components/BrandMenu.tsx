@@ -40,8 +40,9 @@ export function BrandMenu({ locale }: { locale: Locale }) {
     <div className="brand-menu" ref={ref}>
       <button type="button" className="brand" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
         <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
-          <path className="hull" d="M4 42C20 58 35 64 50 64C70 64 87 50 95 18C100 62 78 88 49 88C26 88 10 70 4 42Z" />
-          <circle className="load" cx="49" cy="36" r="18" />
+          <path className="palm" d="M50 36C40.6 20 22.4 17 12 33C25.4 27 38.5 29 50 36ZM50 36C47.1 21 37.5 10 25 8C27.9 21 37.5 31 50 36ZM50 36C59.4 20 77.6 17 88 33C74.6 27 61.5 29 50 36ZM50 36C52.9 21 62.5 10 75 8C72.1 21 62.5 31 50 36ZM50 36C43 26 43 14 50 4C57 14 57 26 50 36ZM47.5 33H52.5L55 88H45ZM30 95C32 89 40 87 50 87C60 87 68 89 70 95Z" />
+          <path className="strings" d="M14 31.5L4.5 61.5M14 31.5L23.5 61.5M86 31.5L76.5 61.5M86 31.5L95.5 61.5" />
+          <path className="pans" d="M1.5 61H26.5A12.5 12.5 0 0 1 1.5 61ZM73.5 61H98.5A12.5 12.5 0 0 1 73.5 61Z" />
         </svg>
         <span>{t.brand}</span>
         <span className="caret" aria-hidden="true">▾</span>
